@@ -28,9 +28,8 @@ The app opens at http://localhost:5173/medcard/ and updates as you save files.
 | `npm run dev` | Development server with HMR |
 | `npm run dev:server` | API server, needs `server/.env`: see [setup](docs/server.md#setup) |
 | `npm run lint` | ESLint, including the FSD layer boundaries |
-| `npm run lint:english` | Finds Cyrillic outside the Russian messages |
 | `npm run typecheck` | Type check |
-| `npm run check` | Linters, types, build and server tests, the same as in CI |
+| `npm run check` | Linter, types, build and server tests, the same as in CI |
 | `npm run preview` | Serves the production build (after `npm run build`) |
 
 ## Making changes

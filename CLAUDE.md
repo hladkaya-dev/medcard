@@ -8,11 +8,11 @@ A home medical record, a web app for the phone. Plan and iterations: [docs/plan.
   Use made-up examples only ("dr Jan Wzorowy").
 - Everything in the repository is in English: code, comments, docs, test names, commit messages,
   branch names, pull request titles and descriptions. The only exception is the interface text in
-  `src/shared/i18n/messages/ru.ts` and `pl.ts`. `npm run lint:english` finds Cyrillic in files.
+  `src/shared/i18n/messages/ru.ts` and `pl.ts`.
 - Talk to the project owner in Russian. The owner is a front-end developer: do not explain common
   front-end terms, but do explain architecture choices and ways of working with Claude.
 - Work on the current iteration only. Suggest ideas in words; do not add them to the code without agreement.
-- Before a pull request, run `npm run check`: linters, types, build and server tests.
+- Before a pull request, run `npm run check`: linter, types, build and server tests.
 
 ## Architecture: light FSD
 

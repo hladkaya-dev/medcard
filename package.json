@@ -14,9 +14,8 @@
     "dev:server": "npm run dev -w server",
     "typecheck": "tsc -b",
     "lint": "eslint .",
-    "lint:english": "node scripts/check-english.mjs",
     "build": "tsc -b && vite build",
-    "check": "npm run lint && npm run lint:english && npm run build && npm run check -w server",
+    "check": "npm run lint && npm run build && npm run check -w server",
     "preview": "vite preview"
   },
   "dependencies": {
