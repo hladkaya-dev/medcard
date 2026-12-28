@@ -1,6 +1,8 @@
-// Русский словарь задаёт набор ключей: если в pl.ts или en.ts чего-то не хватает,
-// проверка типов не пройдёт.
-export const ru = {
+import type { Messages } from './en'
+
+export const languageName = 'Русский'
+
+export const ru: Messages = {
   'nav.label': 'Разделы',
   'schedule.title': 'График',
   'schedule.empty': 'Здесь появятся визиты по годам',
@@ -13,5 +15,3 @@ export const ru = {
   'settings.language': 'Язык приложения',
   'settings.sameAsPhone': 'Как в телефоне',
 }
-
-export type Messages = Record<keyof typeof ru, string>

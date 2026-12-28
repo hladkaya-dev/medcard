@@ -35,8 +35,8 @@ const routeTree = rootRoute.addChildren([
   createRoute({ getParentRoute: () => rootRoute, path: '/settings', component: SettingsPage }),
 ])
 
-// Адреса вида /medcard/#/doctors: GitHub Pages отдаёт только готовые файлы,
-// и без # обновление страницы внутри раздела показало бы ошибку 404.
+// Hash URLs such as /medcard/#/doctors: GitHub Pages serves static files only,
+// so without the hash, reloading a nested page would return a 404.
 export const router = createRouter({ routeTree, history: createHashHistory() })
 
 declare module '@tanstack/react-router' {

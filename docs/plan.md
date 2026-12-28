@@ -1,44 +1,44 @@
-# План
+# Plan
 
-## Стек первой версии
+## Stack for the first version
 
-| Что | Зачем |
+| What | Why |
 | --- | --- |
-| React + TypeScript | Экраны приложения и проверка ошибок до запуска |
-| Vite | Собирает код в готовый сайт |
-| TanStack Router | Переходы между экранами |
-| shadcn/ui + Tailwind CSS | Готовые элементы интерфейса в нашем стиле |
-| IndexedDB | База данных внутри телефона |
-| GitHub Pages | Бесплатная публикация сайта |
+| React + TypeScript | UI with errors caught before running |
+| Vite | Development server and production build |
+| TanStack Router | Navigation between screens |
+| shadcn/ui + Tailwind CSS | UI components in our own style |
+| IndexedDB | Database on the phone |
+| GitHub Pages | Free hosting |
 
-Сервера в первой версии нет: данные остаются в телефоне.
+The first version has no server: the data stays on the phone.
 
-## Итерации
+## Iterations
 
-1. **Основа.** Пустое приложение с тремя разделами и выбором языка (русский, польский, английский).
-   Готово, когда открывается по ссылке на iPhone и язык переключается.
-2. **Врачи.** Вкладки «Регулярно» и «Разово», карточка, добавление, звонок, копирование адреса и маршрут.
-   Готово, когда добавленный врач остаётся после закрытия приложения.
-3. **График.** Визиты по годам, «Визит был», расчёт следующей даты.
-   Готово, когда отметка о визите ставит следующий в нужный год.
-4. **Запись.** «Пора записаться» за месяц, дата записи, копия данных в файле.
-   Готово, когда данные восстанавливаются из файла.
-5. **Телефон.** Работа без интернета и иконка на экране «Домой».
-   Готово, когда приложение открывается в авиарежиме.
+1. **Base.** An empty app with three sections and a language switch (Russian, Polish, English).
+   Done when it opens at the link on an iPhone and the language changes.
+2. **Doctors.** "Regular" and "One-off" tabs, doctor card, adding a doctor, calling, copying the address, directions.
+   Done when an added doctor is still there after the app is closed.
+3. **Schedule.** Visits by year, marking a visit as done, calculating the next date.
+   Done when marking a visit puts the next one in the right year.
+4. **Booking.** "Time to book" a month ahead, the booked date, a copy of the data in a file.
+   Done when the data is restored from the file.
+5. **Phone.** Offline mode and a Home Screen icon.
+   Done when the app opens in airplane mode.
 
-До четвёртой итерации вводим только пробные данные: копии ещё нет, и их можно потерять.
+Until iteration 4, enter trial data only: there is no backup yet, so it can be lost.
 
-## После первой версии
+## After the first version
 
-- Документы и «Показать врачу»
-- Вопросы врачу и назначения после визита
-- Сервер, уведомления и распознавание документов. Вероятно, Supabase в регионе ЕС с шифрованием
-  в телефоне до отправки; решение ещё не принято.
+- Documents and "Show to the doctor"
+- Questions for the doctor and follow-ups after a visit
+- Server, notifications and document recognition. Probably Supabase in an EU region, with encryption
+  on the phone before sending; not decided yet.
 
-## Как идёт итерация
+## How an iteration works
 
-1. Короткий план, который можно поправить.
-2. Pull request с изменениями.
-3. Принятие изменений, после чего сайт обновляется сам.
-4. Проверка на телефоне по строке «Готово, когда».
-5. Одна-две идеи на будущее. Без согласия ничего не добавляется.
+1. A short plan that can be corrected.
+2. A pull request with the changes.
+3. The merge, after which the site is deployed automatically.
+4. A check on the phone against the "Done when" line.
+5. One or two ideas for the future. Nothing is added without agreement.

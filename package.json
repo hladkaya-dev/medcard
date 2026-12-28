@@ -10,8 +10,9 @@
     "dev": "vite",
     "typecheck": "tsc -b",
     "lint": "eslint .",
+    "lint:english": "node scripts/check-english.mjs",
     "build": "tsc -b && vite build",
-    "check": "npm run lint && npm run build",
+    "check": "npm run lint && npm run lint:english && npm run build",
     "preview": "vite preview"
   },
   "dependencies": {

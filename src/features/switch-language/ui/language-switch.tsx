@@ -1,9 +1,6 @@
 import { Check } from 'lucide-react'
 import { RadioGroup } from 'radix-ui'
-import { languages, useI18n, type LanguageChoice } from '@/shared/i18n'
-
-// Названия языков не переводятся: каждый узнаёт свой язык по его собственному имени.
-const languageNames = { ru: 'Русский', pl: 'Polski', en: 'English' }
+import { languageNames, languages, useI18n, type LanguageChoice } from '@/shared/i18n'
 
 export function LanguageSwitch() {
   const { choice, setChoice, t } = useI18n()

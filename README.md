@@ -1,17 +1,17 @@
 # Medcard
 
-Домашняя медкарта: график чекапов, врачи и документы в телефоне, чтобы показать их на приёме.
+A home medical record: a checkup schedule, doctors and documents on your phone, ready to show at an appointment.
 
-Приложение: https://hladkaya-dev.github.io/medcard/
+App: https://hladkaya-dev.github.io/medcard/
 
-Репозиторий публичный. Здесь только код и выдуманные примеры, никаких настоящих медицинских данных.
+This repository is public. It holds only code and made-up examples, never real medical data.
 
-- [План и итерации](docs/plan.md)
-- [Правила архитектуры и работы](CLAUDE.md)
+- [Plan and iterations](docs/plan.md)
+- [Architecture and working rules](CLAUDE.md)
 
-## Локальный запуск
+## Running locally
 
-Нужен Node.js 22.12 или новее (`node -v`).
+Requires Node.js 22.12 or newer (`node -v`).
 
 ```sh
 git clone https://github.com/hladkaya-dev/medcard.git
@@ -20,17 +20,18 @@ npm install
 npm run dev
 ```
 
-Приложение откроется на http://localhost:5173/medcard/ и обновляется при сохранении файлов.
+The app opens at http://localhost:5173/medcard/ and updates as you save files.
 
-| Команда | Что делает |
+| Command | What it does |
 | --- | --- |
-| `npm run dev` | Сервер разработки с HMR |
-| `npm run lint` | ESLint и границы слоёв FSD |
-| `npm run typecheck` | Проверка типов |
-| `npm run check` | Линтер, типы и сборка: то же, что в CI |
-| `npm run preview` | Просмотр готовой сборки (после `npm run build`) |
+| `npm run dev` | Development server with HMR |
+| `npm run lint` | ESLint, including the FSD layer boundaries |
+| `npm run lint:english` | Finds Cyrillic outside the Russian messages |
+| `npm run typecheck` | Type check |
+| `npm run check` | Linters, types and build, the same as in CI |
+| `npm run preview` | Serves the production build (after `npm run build`) |
 
-## Изменения
+## Making changes
 
-Работа идёт в отдельной ветке и попадает в `main` через pull request.
-CI запускает `npm run check`, а после слияния сайт публикуется сам.
+Work happens in a separate branch and reaches `main` through a pull request.
+CI runs `npm run check`, and the site is deployed automatically after the merge.

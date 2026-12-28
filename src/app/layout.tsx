@@ -8,7 +8,7 @@ const sections = [
   { to: '/documents', title: 'documents.title', icon: FileText },
 ] as const
 
-/** Общая рамка экрана: колонка шириной с телефон и отступы от выреза и нижней полосы iPhone. */
+/** Shared screen frame: a phone-width column with insets for the iPhone notch and home indicator. */
 export function Screen() {
   return (
     <div className="mx-auto flex min-h-dvh max-w-md flex-col px-7 pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))]">
@@ -17,7 +17,7 @@ export function Screen() {
   )
 }
 
-/** Три раздела с меню внизу. */
+/** The three sections with the bottom navigation. */
 export function SectionsLayout() {
   const { t } = useI18n()
   return (

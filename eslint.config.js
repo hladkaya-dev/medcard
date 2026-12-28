@@ -3,11 +3,11 @@ import reactHooks from 'eslint-plugin-react-hooks'
 import { defineConfig, globalIgnores } from 'eslint/config'
 import tseslint from 'typescript-eslint'
 
-// Слои сверху вниз. Слой может брать код только из слоёв ниже себя.
+// Layers from top to bottom. A layer may import only from the layers below it.
 const layers = ['app', 'pages', 'features', 'entities', 'shared']
 
 const layerRules = layers.map((layer, index) => {
-  // shared и app не делятся на независимые части, поэтому внутри себя импортируют свободно.
+  // app and shared have no slices, so they may import freely within themselves.
   const sliced = layer !== 'app' && layer !== 'shared'
   const forbidden = layers.slice(0, sliced ? index + 1 : index)
 
@@ -22,17 +22,17 @@ const layerRules = layers.map((layer, index) => {
               ? [
                   {
                     group: forbidden.flatMap((name) => [`@/${name}`, `@/${name}/**`]),
-                    message: `Слой ${layer} импортирует только из слоёв ниже. Внутри своей части используйте относительный путь.`,
+                    message: `The ${layer} layer may import only from the layers below it. Use relative paths within a slice.`,
                   },
                 ]
               : []),
             {
               group: ['@/pages/*/*', '@/features/*/*', '@/entities/*/*'],
-              message: 'Импортируйте только из index.ts этой части, а не из её внутренних файлов.',
+              message: "Import from the slice's index.ts, not from its internal files.",
             },
             {
               group: ['../../*'],
-              message: 'Относительный путь не должен выходить за пределы своей части. Используйте @/.',
+              message: 'Relative paths must not leave the slice. Use @/ instead.',
             },
           ],
         },
@@ -46,5 +46,9 @@ export default defineConfig([
   js.configs.recommended,
   tseslint.configs.recommended,
   reactHooks.configs.flat.recommended,
+  {
+    files: ['scripts/**'],
+    languageOptions: { globals: { console: 'readonly', process: 'readonly' } },
+  },
   ...layerRules,
 ])

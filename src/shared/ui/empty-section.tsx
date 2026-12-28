@@ -5,7 +5,7 @@ type EmptySectionProps = {
   title: string
   text: string
   icon: LucideIcon
-  /** Кнопка справа от заголовка. */
+  /** Button to the right of the title. */
   action?: ReactNode
 }
 

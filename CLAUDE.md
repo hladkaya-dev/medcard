@@ -1,52 +1,55 @@
 # Medcard
 
-Домашняя медкарта, веб-приложение для телефона. План и текущие итерации: [docs/plan.md](docs/plan.md).
+A home medical record, a web app for the phone. Plan and iterations: [docs/plan.md](docs/plan.md).
 
-## Главное
+## Essentials
 
-- Репозиторий публичный. Не добавляй настоящие медицинские и личные данные, ключи и пароли.
-  Примеры только выдуманные («dr Jan Wzorowy»).
-- Делай только текущую итерацию. Идеи предлагай словами, в код не добавляй без согласия.
-- Общайся по-русски. Владелец проекта фронтенд-разработчик: обычные термины фронтенда не разжёвывай,
-  а выбор архитектуры и приёмы работы с Claude объясняй.
-- Перед pull request запускай `npm run check`: правила, типы и сборка.
+- The repository is public. Never add real medical or personal data, keys or passwords.
+  Use made-up examples only ("dr Jan Wzorowy").
+- Everything in the repository is in English: code, comments, docs, test names, commit messages,
+  branch names, pull request titles and descriptions. The only exception is the interface text in
+  `src/shared/i18n/messages/ru.ts` and `pl.ts`. `npm run lint:english` finds Cyrillic in files.
+- Talk to the project owner in Russian. The owner is a front-end developer: do not explain common
+  front-end terms, but do explain architecture choices and ways of working with Claude.
+- Work on the current iteration only. Suggest ideas in words; do not add them to the code without agreement.
+- Before a pull request, run `npm run check`: linters, types and build.
 
-## Архитектура: облегчённый FSD
+## Architecture: light FSD
 
-Код лежит в `src` слоями. Слой импортирует только из слоёв ниже себя:
+The code in `src` is split into layers. A layer imports only from the layers below it:
 
-| Слой | Что в нём |
+| Layer | Contents |
 | --- | --- |
-| `app` | Запуск, маршруты, общая рамка, стили |
-| `pages` | Экраны целиком |
-| `features` | Действия пользователя, например смена языка |
-| `entities` | Понятия медкарты: врач, визит. Появится вместе с врачами |
-| `shared` | Общее без знания о медкарте: кнопки, переводы, подключение к базе |
+| `app` | Entry point, routes, shared frame, styles |
+| `pages` | Whole screens |
+| `features` | User actions, such as switching the language |
+| `entities` | Domain concepts: doctor, visit. Appears together with doctors |
+| `shared` | Code that knows nothing about the domain: buttons, translations, database connection |
 
-- Части внутри `pages`, `features` и `entities` не импортируют друг друга.
-- Снаружи часть доступна только через свой `index.ts`: `@/features/switch-language`.
-- Внутри части путь относительный, между частями через `@/`.
-- Эти правила проверяет `eslint.config.js`. Не отключай их, а переноси код в подходящий слой.
-- Слой `widgets` не заводим, пока он не понадобится.
+- Slices within `pages`, `features` and `entities` do not import each other.
+- A slice is used only through its `index.ts`: `@/features/switch-language`.
+- Use relative paths within a slice and `@/` between slices.
+- `eslint.config.js` enforces these rules. Do not disable them; move the code to the right layer.
+- Do not add a `widgets` layer until it is needed.
 
-## Данные
+## Data
 
-- Экраны не обращаются к базе напрямую. В `entities` описан интерфейс хранилища (порт),
-  а его реализация для IndexedDB опирается на подключение из `shared`. Так позже можно
-  добавить сервер, не трогая экраны.
-- Выбранный язык хранится в `localStorage`, это настройка, а не данные медкарты.
+- Screens never access the database directly. `entities` defines the storage interface (port), and its
+  IndexedDB implementation (adapter) uses the connection from `shared`. A server can then be added
+  later without touching the screens.
+- The chosen language is kept in `localStorage`: it is a setting, not medical record data.
 
-## Языки
+## Languages
 
-- Русский, польский и английский. Любой видимый текст берётся через `t()` из `@/shared/i18n`,
-  включая `aria-label`.
-- Новый ключ сначала добавляй в `messages/ru.ts`, затем в `pl.ts` и `en.ts`:
-  без перевода не пройдёт проверка типов.
-- Записи пользователя не переводятся.
+- The app is in Russian, Polish and English. All visible text, `aria-label` included, goes through
+  `t()` from `@/shared/i18n`.
+- Add a new key to `messages/en.ts` first, then to `pl.ts` and `ru.ts`: a missing translation
+  fails the type check.
+- The user's own entries are not translated.
 
-## Внешний вид
+## Look
 
-- Стиль «Мягкий»: светлый, без лишнего. Цвета только из переменных в `src/app/styles.css`.
-- Элементы shadcn/ui лежат в `src/shared/ui`, настройки в `components.json`.
-- Зоны нажатия не меньше 44 px. Экран проверяй на ширине 390 px, на всех трёх языках.
-- Адреса страниц содержат `#`: GitHub Pages не умеет открывать вложенные адреса напрямую.
+- The "Soft" style: light and minimal. Use only the color variables from `src/app/styles.css`.
+- shadcn/ui components live in `src/shared/ui`, configured in `components.json`.
+- Touch targets are at least 44 px. Check screens at 390 px wide, in all three languages.
+- URLs contain `#`: GitHub Pages cannot open nested URLs directly.

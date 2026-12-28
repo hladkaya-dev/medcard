@@ -1,4 +1,4 @@
-name: Проверка и публикация
+name: Check and deploy
 
 on:
   pull_request:
@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   build:
-    name: Проверка и сборка
+    name: Check and build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -27,8 +27,8 @@ jobs:
           path: dist
 
   deploy:
-    name: Публикация
-    # Публикуется только то, что принято в main.
+    name: Deploy
+    # Only what is merged into main is deployed.
     if: github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest

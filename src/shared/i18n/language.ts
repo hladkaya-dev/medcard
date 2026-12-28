@@ -1,7 +1,7 @@
 export const languages = ['ru', 'pl', 'en'] as const
 export type Language = (typeof languages)[number]
 
-/** Выбор в настройках: конкретный язык или «как в телефоне». */
+/** The choice in settings: a specific language, or "auto" to follow the phone. */
 export type LanguageChoice = Language | 'auto'
 
 const STORAGE_KEY = 'medcard.language'
@@ -15,7 +15,7 @@ export function readChoice(): LanguageChoice {
     const saved = localStorage.getItem(STORAGE_KEY)
     return isLanguage(saved) ? saved : 'auto'
   } catch {
-    // Браузер может запретить хранилище. Тогда выбор живёт до закрытия вкладки.
+    // The browser may block storage. The choice then lasts until the tab is closed.
     return 'auto'
   }
 }
@@ -24,11 +24,11 @@ export function saveChoice(choice: LanguageChoice) {
   try {
     localStorage.setItem(STORAGE_KEY, choice)
   } catch {
-    // См. readChoice.
+    // See readChoice.
   }
 }
 
-/** Первый из языков телефона, который знает приложение. Если такого нет, английский. */
+/** The first phone language the app supports, or English if there is none. */
 export function resolveLanguage(
   choice: LanguageChoice,
   phoneLanguages: readonly string[],

@@ -1,7 +1,7 @@
 @import 'tailwindcss';
 
-/* Стиль «Мягкий» с макетов. Имена цветов общие с shadcn/ui, поэтому его компоненты
-   сразу выглядят как надо. */
+/* The "Soft" style from the mockups. Color names match shadcn/ui, so its components
+   pick up the theme without changes. */
 :root {
   --background: #f7f9fd;
   --foreground: #2b3350;

@@ -1,6 +1,8 @@
-import type { Messages } from './ru'
+export const languageName = 'English'
 
-export const en: Messages = {
+// The English messages define the set of keys: a key missing from pl.ts or ru.ts
+// fails the type check.
+export const en = {
   'nav.label': 'Sections',
   'schedule.title': 'Plan',
   'schedule.empty': 'Your visits will appear here by year',
@@ -13,3 +15,5 @@ export const en: Messages = {
   'settings.language': 'App language',
   'settings.sameAsPhone': 'Same as phone',
 }
+
+export type Messages = Record<keyof typeof en, string>

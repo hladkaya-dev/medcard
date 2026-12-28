@@ -4,7 +4,7 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
 export default defineConfig({
-  // Сайт живёт по адресу https://<логин>.github.io/medcard/
+  // The site is served from https://<user>.github.io/medcard/
   base: '/medcard/',
   plugins: [react(), tailwindcss()],
   resolve: {
