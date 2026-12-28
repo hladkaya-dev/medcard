@@ -4,6 +4,12 @@ import { existsSync, readFileSync } from 'node:fs'
 
 const allowed = new Set(['src/shared/i18n/messages/ru.ts'])
 
+// Images and other binary files contain zero bytes and may look like Cyrillic when decoded.
+function readText(file) {
+  const content = readFileSync(file)
+  return content.includes(0) ? '' : content.toString('utf8')
+}
+
 // Tracked and new files, without the ignored ones.
 const files = execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard'], {
   encoding: 'utf8',
@@ -13,7 +19,7 @@ const files = execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--
 
 const found = files.flatMap((file) => [
   ...(/\p{Script=Cyrillic}/u.test(file) ? [file] : []),
-  ...readFileSync(file, 'utf8')
+  ...readText(file)
     .split('\n')
     .flatMap((line, index) =>
       /\p{Script=Cyrillic}/u.test(line) ? [`${file}:${index + 1}  ${line.trim()}`] : [],
