@@ -12,7 +12,7 @@ A home medical record, a web app for the phone. Plan and iterations: [docs/plan.
 - Talk to the project owner in Russian. The owner is a front-end developer: do not explain common
   front-end terms, but do explain architecture choices and ways of working with Claude.
 - Work on the current iteration only. Suggest ideas in words; do not add them to the code without agreement.
-- Before a pull request, run `npm run check`: linters, types and build.
+- Before a pull request, run `npm run check`: linters, types, build and server tests.
 
 ## Architecture: light FSD
 
@@ -35,8 +35,10 @@ The code in `src` is split into layers. A layer imports only from the layers bel
 ## Data
 
 - Screens never access the database directly. `entities` defines the storage interface (port), and its
-  IndexedDB implementation (adapter) uses the connection from `shared`. A server can then be added
-  later without touching the screens.
+  IndexedDB implementation (adapter) uses the connection from `shared`. The server can then be
+  connected without touching the screens.
+- The server lives in `server/`, see [docs/server.md](docs/server.md). The database connection string
+  is a secret: it belongs only in `server/.env`, which git ignores.
 - The chosen language is kept in `localStorage`: it is a setting, not medical record data.
 
 ## Languages
