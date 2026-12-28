@@ -39,6 +39,8 @@ The code in `src` is split into layers. A layer imports only from the layers bel
   connected without touching the screens.
 - The server lives in `server/`, see [docs/server.md](docs/server.md). The database connection string
   is a secret: it belongs only in `server/.env`, which git ignores.
+- The owner writes the server's routes to practise Node.js. Prepare the base and tasks in `docs/tasks`,
+  review and give hints; do not write the solution unless asked.
 - The chosen language is kept in `localStorage`: it is a setting, not medical record data.
 
 ## Languages

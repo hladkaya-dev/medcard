@@ -9,7 +9,7 @@
 | TanStack Router | Navigation between screens |
 | shadcn/ui + Tailwind CSS | UI components in our own style |
 | IndexedDB | Database on the phone |
-| Node.js + Hono | Our own server, in `server/` |
+| Node.js + Fastify | Our own server, in `server/` |
 | PostgreSQL on Neon | Free database on the server |
 | GitHub Pages | Free hosting |
 
@@ -19,7 +19,7 @@ Screens work with IndexedDB, so the app opens offline. The server keeps a synced
 
 1. **Base.** An empty app with three sections and a language switch (Russian, Polish, English).
    Done when it opens at the link on an iPhone and the language changes.
-   **Server.** Built alongside, in small steps: the server reaches the database, then sign-in.
+   **Server.** Built alongside, in small steps: the server reaches the database, first routes, sign-in.
    Done when signing in works.
 2. **Doctors.** "Regular" and "One-off" tabs, doctor card, adding a doctor, calling, copying the address, directions.
    Sync with the server.

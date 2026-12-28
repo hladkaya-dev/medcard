@@ -4,23 +4,26 @@ A Node.js server in `server/` and a free PostgreSQL database on [Neon](https://n
 The browser never talks to the database: only the server knows the connection string.
 
 ```
-phone: screens + IndexedDB  ->  server: Hono on Node.js  ->  database: PostgreSQL on Neon
+GitHub Pages: the app + IndexedDB  ->  server: Fastify on Node.js  ->  database: PostgreSQL on Neon
 ```
+
+GitHub Pages serves only ready files and cannot run Node.js, so the app stays there and the server
+will get its own free host later. Until then it runs locally.
 
 | What | Why |
 | --- | --- |
-| Hono | HTTP routes built on the same `Request` and `Response` as `fetch` in the browser |
-| pg | PostgreSQL driver |
-| Drizzle (step 3) | Tables described in TypeScript, migrations generated from them |
-| Better Auth (step 2) | Sign-in with email and password |
+| Fastify | HTTP routes, input validation, logging. Made for Node.js |
+| pg | PostgreSQL driver, queries in plain SQL |
+| Better Auth (step 3) | Sign-in with email and password |
 
 Node.js runs the TypeScript files directly, so the server has no build step.
 
 ## Files
 
 - `src/main.ts` starts the server: reads the settings and connects the parts.
-- `src/app.ts` holds the routes. It receives the database from outside, so tests can pass in a fake.
+- `src/app.ts` puts the app together from routes. Tests use it with a fake database.
 - `src/database.ts` holds the database connection.
+- `src/routes/` holds the routes, one file per topic, with a test next to it.
 
 ## Setup
 
@@ -33,15 +36,34 @@ Node.js runs the TypeScript files directly, so the server has no build step.
 
 ## Steps
 
-1. The server starts and reaches the database.
-2. Sign-in. The server checks the owner of a record in every request.
-3. Doctors: the table, the routes and sync with IndexedDB. The last version to reach the server wins.
+The owner writes the routes to practise Node.js. Claude prepares the base and the tasks, and reviews.
 
-Not decided yet: encrypting records on the phone before sending, and where to host the server.
-When it is hosted, the site should be served from the same domain as the API, because Safari can
-block sign-in cookies across domains.
+1. Base: the server starts and reaches the database.
+2. [Task 1](tasks/01-list-doctors.md): a route that lists doctors.
+3. Sign-in. From then on the server checks the owner of a record in every request.
+4. Doctors for real: the final table, adding and changing, sync with IndexedDB. The last version to
+   reach the server wins.
+5. A free host for the server.
+
+Until step 3 the server accepts connections only from the same computer, and holds made-up data only.
+
+## Sign-in across two domains
+
+The app and the server will be on different domains, and Safari can block sign-in cookies in that case.
+So after sign-in the server will return a token, and the app will send it in the `Authorization` header
+([Better Auth bearer plugin](https://better-auth.com/docs/plugins/bearer.md)).
+
+The trade-off: JavaScript can read such a token, unlike an `HttpOnly` cookie, so a malicious script on
+the page could steal it. To reduce the risk: no third-party scripts, a strict Content Security Policy,
+sessions that expire and can be revoked, and a server that accepts requests only from the app's origin.
+All sites under `hladkaya-dev.github.io` share one origin, so other projects there must be trusted too.
+A custom domain for both parts would allow `HttpOnly` cookies.
+
+## Not decided yet
+
+Encrypting records on the phone before sending, and the server's host.
 
 ## Free plan limits
 
-1 GB per project, a 6-hour restore window, so the copy of the data in a file is still needed
+1 GB per project and a 6-hour restore window, so the copy of the data in a file is still needed
 ([pricing](https://neon.com/pricing.md), checked on 2026-12-28).
