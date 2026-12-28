@@ -7,8 +7,8 @@ A home medical record, a web app for the phone. Plan and iterations: [docs/plan.
 - The repository is public. Never add real medical or personal data, keys or passwords.
   Use made-up examples only ("dr Jan Wzorowy").
 - Everything in the repository is in English: code, comments, docs, test names, commit messages,
-  branch names, pull request titles and descriptions. The only exception is the interface text in
-  `src/shared/i18n/messages/ru.ts` and `pl.ts`.
+  branch names, pull request titles and descriptions. The only exceptions are the interface text in
+  `src/shared/i18n/messages/ru.ts` and `pl.ts`, and the languages' own names in `src/shared/config/languages.ts`.
 - Talk to the project owner in Russian. The owner is a front-end developer: do not explain common
   front-end terms, but do explain architecture choices and ways of working with Claude.
 - Work on the current iteration only. Suggest ideas in words; do not add them to the code without agreement.
@@ -41,6 +41,8 @@ The code in `src` is split into layers. A layer imports only from the layers bel
   next to its code.
 - Components and types are in `PascalCase`, functions and variables in `camelCase`, hooks start with `use`.
 - Files and folders are in `kebab-case`: `language-switch.tsx`.
+- Types shared by several files of a module live in its `types.ts`. A type used in one file, such as component
+  props, stays in that file.
 - Use named exports and `type` rather than `interface`.
 - Comments explain why, not what.
 

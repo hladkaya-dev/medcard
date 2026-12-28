@@ -1,13 +1,5 @@
 import { createContext, useContext } from 'react'
-import type { Language, LanguageChoice } from './language'
-import type { Messages } from './messages/en'
-
-export type I18n = {
-  language: Language
-  choice: LanguageChoice
-  setChoice: (choice: LanguageChoice) => void
-  t: (key: keyof Messages) => string
-}
+import type { I18n } from './types'
 
 export const I18nContext = createContext<I18n | null>(null)
 
