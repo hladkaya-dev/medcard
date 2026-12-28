@@ -23,7 +23,10 @@ Node.js runs the TypeScript files directly, so the server has no build step.
 - `src/main.ts` starts the server: reads the settings and connects the parts.
 - `src/app.ts` puts the app together from routes. Tests use it with a fake database.
 - `src/database.ts` holds the database connection.
-- `src/routes/` holds the routes, one file per topic, with a test next to it.
+- `src/modules/` has a folder per topic, with tests next to the code. A module such as `doctors` is
+  split by responsibility: `doctors.routes.ts` speaks HTTP, `doctors.repository.ts` holds the SQL.
+  `doctors.service.ts` appears between them once there are rules to keep, such as calculating a date.
+- `src/db/` will hold tables and migrations, starting with the first real table.
 
 ## Setup
 

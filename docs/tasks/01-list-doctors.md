@@ -30,8 +30,10 @@ insert into doctors (name, specialty) values
 
 ## Hints
 
-- `server/src/routes/health.ts` is the pattern: a function that takes the database and returns a
-  Fastify plugin. Where does `app.ts` connect it?
+- `server/src/modules/health/health.routes.ts` is the pattern: a function that takes the database and
+  returns a Fastify plugin. Where does `app.ts` connect it?
+- Make a `modules/doctors` folder with two files: `doctors.repository.ts` knows the SQL,
+  `doctors.routes.ts` knows HTTP. It is the same idea as the port and adapter in the app.
 - `database.query` takes a type for the row: `query<Doctor>(...)`. It returns an array of rows.
 - Name the columns in `select` instead of using `*`. Think about what would leak if someone later
   added a private column.

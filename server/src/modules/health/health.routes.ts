@@ -1,5 +1,5 @@
 import type { FastifyPluginAsync } from 'fastify'
-import type { Database } from '../database.ts'
+import type { Database } from '../../database.ts'
 
 /** Example route: shows whether the server can reach the database. */
 export function healthRoutes(database: Database): FastifyPluginAsync {

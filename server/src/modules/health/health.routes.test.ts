@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { createApp } from '../app.ts'
+import { createApp } from '../../app.ts'
 
 test('health reports a working database', async () => {
   const app = createApp({ query: async () => [] })
