@@ -1,12 +1,6 @@
 import { Link, Outlet } from '@tanstack/react-router'
-import { Calendar, FileText, User } from 'lucide-react'
+import { NAV_SECTIONS } from '@/shared/config/navigation'
 import { useI18n } from '@/shared/i18n'
-
-const sections = [
-  { to: '/', title: 'schedule.title', icon: Calendar },
-  { to: '/doctors', title: 'doctors.title', icon: User },
-  { to: '/documents', title: 'documents.title', icon: FileText },
-] as const
 
 /** Shared screen frame: a phone-width column with insets for the iPhone notch and home indicator. */
 export function Screen() {
@@ -29,7 +23,7 @@ export function SectionsLayout() {
         aria-label={t('nav.label')}
         className="sticky bottom-0 grid grid-cols-3 bg-background pt-2"
       >
-        {sections.map(({ to, title, icon: Icon }) => (
+        {NAV_SECTIONS.map(({ to, title, icon: Icon }) => (
           <Link
             key={to}
             to={to}

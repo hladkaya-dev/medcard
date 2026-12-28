@@ -22,13 +22,14 @@ npm run dev
 
 The app opens at http://localhost:5173/medcard/ and updates as you save files.
 
-| Command | What it does |
-| --- | --- |
-| `npm run dev` | Development server with HMR |
-| `npm run lint` | ESLint, including the FSD layer boundaries |
-| `npm run typecheck` | Type check |
-| `npm run check` | Linter, types and build, the same as in CI |
-| `npm run preview` | Serves the production build (after `npm run build`) |
+| Command             | What it does                                           |
+| ------------------- | ------------------------------------------------------ |
+| `npm run dev`       | Development server with HMR                            |
+| `npm run format`    | Formats the code with Prettier                         |
+| `npm run lint`      | ESLint, including the FSD layer boundaries             |
+| `npm run typecheck` | Type check                                             |
+| `npm run check`     | Formatting, linter, types and build, the same as in CI |
+| `npm run preview`   | Serves the production build (after `npm run build`)    |
 
 ## Making changes
 

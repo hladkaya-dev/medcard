@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { I18nContext, type I18n } from './context'
 import { readChoice, resolveLanguage, saveChoice } from './language'
-import { messages } from './messages'
+import { MESSAGES } from './messages'
 
 export function I18nProvider({ children }: { children: ReactNode }) {
   const [choice, setChoice] = useState(readChoice)
@@ -26,7 +26,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
         saveChoice(next)
         setChoice(next)
       },
-      t: (key) => messages[language][key],
+      t: (key) => MESSAGES[language][key],
     }),
     [language, choice],
   )
