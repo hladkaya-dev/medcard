@@ -11,6 +11,8 @@ A home medical record, a web app for the phone. Plan and iterations: [docs/plan.
   `src/shared/i18n/messages/ru.ts` and `pl.ts`, and the languages' own names in `src/shared/config/languages.ts`.
 - Talk to the project owner in Russian. The owner is a front-end developer: do not explain common
   front-end terms, but do explain architecture choices and ways of working with Claude.
+- Name branches by type and a short description: `feature/doctors-list`, `fix/bottom-nav-inset`,
+  `docs/mockups`, `chore/prettier` (settings and dependencies).
 - Work on the current iteration only. Suggest ideas in words; do not add them to the code without agreement.
 - Before a pull request, run `npm run format`, then `npm run check`: formatting, linter, types and build.
 
