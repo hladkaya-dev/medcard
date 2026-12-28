@@ -8,7 +8,7 @@ A home medical record, a web app for the phone. Plan and iterations: [docs/plan.
   Use made-up examples only ("dr Jan Wzorowy").
 - Everything in the repository is in English: code, comments, docs, test names, commit messages,
   branch names, pull request titles and descriptions. The only exceptions are the interface text in
-  `src/shared/i18n/messages/ru.ts` and `pl.ts`, and the languages' own names in `src/shared/config/languages.ts`.
+  `src/shared/i18n/messages/be.ts` and `pl.ts`, and the languages' own names in `src/shared/config/languages.ts`.
 - Talk to the project owner in Russian. The owner is a front-end developer: do not explain common
   front-end terms, but do explain architecture choices and ways of working with Claude.
 - Name branches by type and a short description: `feature/doctors-list`, `fix/bottom-nav-inset`,
@@ -57,9 +57,9 @@ The code in `src` is split into layers. A layer imports only from the layers bel
 
 ## Languages
 
-- The app is in Russian, Polish and English. All visible text, `aria-label` included, goes through
+- The app is in Belarusian, Polish and English. All visible text, `aria-label` included, goes through
   `t()` from `@/shared/i18n`.
-- Add a new key to `messages/en.ts` first, then to `pl.ts` and `ru.ts`: a missing translation
+- Add a new key to `messages/en.ts` first, then to `pl.ts` and `be.ts`: a missing translation
   fails the type check.
 - The user's own entries are not translated.
 

@@ -15,7 +15,7 @@ The first version has no server: the data stays on the phone.
 
 ## Iterations
 
-1. **Base.** An empty app with three sections and a language switch (Russian, Polish, English).
+1. **Base.** An empty app with three sections and a language switch (Belarusian, Polish, English).
    Done when it opens at the link on an iPhone and the language changes.
 2. **Doctors.** "Regular" and "One-off" tabs, doctor card, adding a doctor, calling, copying the address, directions.
    Done when an added doctor is still there after the app is closed.

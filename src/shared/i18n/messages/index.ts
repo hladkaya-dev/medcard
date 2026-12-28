@@ -1,6 +1,6 @@
 import type { Language, Messages } from '../types'
+import { be } from './be'
 import { en } from './en'
 import { pl } from './pl'
-import { ru } from './ru'
 
-export const MESSAGES: Record<Language, Messages> = { ru, pl, en }
+export const MESSAGES: Record<Language, Messages> = { be, pl, en }
