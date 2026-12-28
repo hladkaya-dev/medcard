@@ -26,7 +26,7 @@ insert into doctors (name, specialty) values
   `[{ "id": "…", "name": "dr Anna Przykładowa", "specialty": "Dentist" }, …]`
 - With an empty table it returns `[]`, not an error.
 - A test checks the response using a fake database.
-- `npm run check` passes.
+- `npm run format` has been run and `npm run check` passes.
 
 ## Hints
 

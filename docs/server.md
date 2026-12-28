@@ -10,11 +10,11 @@ GitHub Pages: the app + IndexedDB  ->  server: Fastify on Node.js  ->  database:
 GitHub Pages serves only ready files and cannot run Node.js, so the app stays there and the server
 will get its own free host later. Until then it runs locally.
 
-| What | Why |
-| --- | --- |
-| Fastify | HTTP routes, input validation, logging. Made for Node.js |
-| pg | PostgreSQL driver, queries in plain SQL |
-| Better Auth (step 3) | Sign-in with email and password |
+| What                 | Why                                                      |
+| -------------------- | -------------------------------------------------------- |
+| Fastify              | HTTP routes, input validation, logging. Made for Node.js |
+| pg                   | PostgreSQL driver, queries in plain SQL                  |
+| Better Auth (step 3) | Sign-in with email and password                          |
 
 Node.js runs the TypeScript files directly, so the server has no build step.
 

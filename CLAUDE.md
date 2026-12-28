@@ -12,25 +12,38 @@ A home medical record, a web app for the phone. Plan and iterations: [docs/plan.
 - Talk to the project owner in Russian. The owner is a front-end developer: do not explain common
   front-end terms, but do explain architecture choices and ways of working with Claude.
 - Work on the current iteration only. Suggest ideas in words; do not add them to the code without agreement.
-- Before a pull request, run `npm run check`: linter, types, build and server tests.
+- Before a pull request, run `npm run format`, then `npm run check`: formatting, linter,
+  types, build and server tests.
 
 ## Architecture: light FSD
 
 The code in `src` is split into layers. A layer imports only from the layers below it:
 
-| Layer | Contents |
-| --- | --- |
-| `app` | Entry point, routes, shared frame, styles |
-| `pages` | Whole screens |
-| `features` | User actions, such as switching the language |
-| `entities` | Domain concepts: doctor, visit. Appears together with doctors |
-| `shared` | Code that knows nothing about the domain: buttons, translations, database connection |
+| Layer      | Contents                                                                             |
+| ---------- | ------------------------------------------------------------------------------------ |
+| `app`      | Entry point, routes, shared frame, styles                                            |
+| `pages`    | Whole screens                                                                        |
+| `features` | User actions, such as switching the language                                         |
+| `entities` | Domain concepts: doctor, visit. Appears together with doctors                        |
+| `shared`   | Code that knows nothing about the domain: buttons, translations, database connection |
 
 - Slices within `pages`, `features` and `entities` do not import each other.
 - A slice is used only through its `index.ts`: `@/features/switch-language`.
 - Use relative paths within a slice and `@/` between slices.
 - `eslint.config.js` enforces these rules. Do not disable them; move the code to the right layer.
 - Do not add a `widgets` layer until it is needed.
+
+## Code style
+
+- Prettier formats the code (`.prettierrc.json`): no semicolons, single quotes, lines up to 100 characters.
+  Run `npm run format` instead of formatting by hand.
+- Constants with fixed values (primitives, lists, lookup tables) are in `UPPER_SNAKE_CASE`: `NAV_SECTIONS`.
+  Constants that describe the whole app live in `src/shared/config`. A constant used in one place stays
+  next to its code.
+- Components and types are in `PascalCase`, functions and variables in `camelCase`, hooks start with `use`.
+- Files and folders are in `kebab-case`: `language-switch.tsx`.
+- Use named exports and `type` rather than `interface`.
+- Comments explain why, not what.
 
 ## Data
 

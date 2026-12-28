@@ -2,16 +2,16 @@
 
 ## Stack for the first version
 
-| What | Why |
-| --- | --- |
-| React + TypeScript | UI with errors caught before running |
-| Vite | Development server and production build |
-| TanStack Router | Navigation between screens |
-| shadcn/ui + Tailwind CSS | UI components in our own style |
-| IndexedDB | Database on the phone |
-| Node.js + Fastify | Our own server, in `server/` |
-| PostgreSQL on Neon | Free database on the server |
-| GitHub Pages | Free hosting |
+| What                     | Why                                     |
+| ------------------------ | --------------------------------------- |
+| React + TypeScript       | UI with errors caught before running    |
+| Vite                     | Development server and production build |
+| TanStack Router          | Navigation between screens              |
+| shadcn/ui + Tailwind CSS | UI components in our own style          |
+| IndexedDB                | Database on the phone                   |
+| Node.js + Fastify        | Our own server, in `server/`            |
+| PostgreSQL on Neon       | Free database on the server             |
+| GitHub Pages             | Free hosting                            |
 
 Screens work with IndexedDB, so the app opens offline. The server keeps a synced copy: see [server.md](server.md).
 

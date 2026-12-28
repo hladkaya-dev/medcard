@@ -1,5 +1,5 @@
-export const languages = ['ru', 'pl', 'en'] as const
-export type Language = (typeof languages)[number]
+export const LANGUAGES = ['ru', 'pl', 'en'] as const
+export type Language = (typeof LANGUAGES)[number]
 
 /** The choice in settings: a specific language, or "auto" to follow the phone. */
 export type LanguageChoice = Language | 'auto'
@@ -7,7 +7,7 @@ export type LanguageChoice = Language | 'auto'
 const STORAGE_KEY = 'medcard.language'
 
 function isLanguage(value: unknown): value is Language {
-  return languages.some((language) => language === value)
+  return LANGUAGES.some((language) => language === value)
 }
 
 export function readChoice(): LanguageChoice {
