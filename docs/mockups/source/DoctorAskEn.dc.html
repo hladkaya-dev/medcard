@@ -22,7 +22,7 @@ button,input{font-family:inherit}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
-state = { at: 'q', list: ['Нужно ли повторить УЗИ весной?', 'Можно ли кофе перед анализом?'], draft: '', copied: false, exact: '', picked: '', view: [2027, 3] };
+state = { at: 'q', list: ['Should the ultrasound be repeated in spring?', 'Is coffee allowed before the test?'], draft: '', copied: false, exact: '', picked: '', view: [2027, 3] };
 renderVals() {
   const { at, list, draft, exact } = this.state;
   const names = 'January,February,March,April,May,June,July,August,September,October,November,December'.split(',');

@@ -45,7 +45,7 @@ renderVals() {
   return {
     collecting: stage === 'collect', asking: stage === 'ask', ask: () => this.setState({ stage: 'ask' }),
     askLabel: 'Questions: ' + (2 - this.state.asked.length),
-    questions: ['Нужно ли повторить УЗИ весной?', 'Можно ли кофе перед анализом?'].map((text, i) => { const on = this.state.asked.includes(i); return { text, on, bg: on ? '#DDF0E4' : '#E6ECFA', toggle: () => this.setState({ asked: on ? this.state.asked.filter((x) => x !== i) : [...this.state.asked, i] }) }; }), showing: stage === 'show', query, found, none: !found.length,
+    questions: ['Should the ultrasound be repeated in spring?', 'Is coffee allowed before the test?'].map((text, i) => { const on = this.state.asked.includes(i); return { text, on, bg: on ? '#DDF0E4' : '#E6ECFA', toggle: () => this.setState({ asked: on ? this.state.asked.filter((x) => x !== i) : [...this.state.asked, i] }) }; }), showing: stage === 'show', query, found, none: !found.length,
     type: (e) => this.setState({ query: e.target.value }), clear: () => this.setState({ query: '' }),
     any: chosen.length > 0, empty: !chosen.length, setTitle: chosen.length ? 'Collected: ' + chosen.length : 'Nothing collected yet',
     set: chosen.map((d) => ({ chip: d.ru + (twice(d) ? ', ' + d.short.slice(0, 5) : ''), aria: 'Remove: ' + d.ru + ', ' + d.dRu, remove: () => flip(d.id) })),

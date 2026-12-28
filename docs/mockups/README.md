@@ -4,8 +4,8 @@ A snapshot of the mockups from 28 December 2026. All doctors, clinics, dates and
 
 The pictures are taken at 390 px wide, at double resolution. Click a screen to open it in full.
 
-Every screen exists in English, Polish and Russian. The app does not translate the user's own entries,
-so the sample questions stay in Russian in every version.
+Every screen exists in English, Polish and Russian. The repository is in English, so the Russian screens
+are here as pictures only.
 
 ## First version
 
@@ -52,21 +52,21 @@ For example, `primary` in the picture is the light button `#E6ECFA`, while in th
 
 | Screen | Pictures | Source |
 | --- | --- | --- |
-| 1. Plan | [EN](en/01-schedule.png) · [PL](pl/01-schedule.png) · [RU](ru/01-schedule.png) | [EN](source/MainEn.dc.html) · [PL](source/MainPl.dc.html) · [RU](source/Main.dc.html) |
-| 2. Doctors | [EN](en/02-doctors.png) · [PL](pl/02-doctors.png) · [RU](ru/02-doctors.png) | [EN](source/DoctorsEn.dc.html) · [PL](source/DoctorsPl.dc.html) · [RU](source/Doctors.dc.html) |
-| 3. Doctor | [EN](en/03-doctor.png) · [PL](pl/03-doctor.png) · [RU](ru/03-doctor.png) | [EN](source/DoctorEn.dc.html) · [PL](source/DoctorPl.dc.html) · [RU](source/Doctor.dc.html) |
-| 4. Change visit | [EN](en/04-doctor-date.png) · [PL](pl/04-doctor-date.png) · [RU](ru/04-doctor-date.png) | [EN](source/DoctorDateEn.dc.html) · [PL](source/DoctorDatePl.dc.html) · [RU](source/DoctorDate.dc.html) |
-| 5. Clinic | [EN](en/05-clinic.png) · [PL](pl/05-clinic.png) · [RU](ru/05-clinic.png) | [EN](source/DoctorClinicEn.dc.html) · [PL](source/DoctorClinicPl.dc.html) · [RU](source/DoctorClinic.dc.html) |
-| 6. New doctor | [EN](en/06-new-doctor.png) · [PL](pl/06-new-doctor.png) · [RU](ru/06-new-doctor.png) | [EN](source/NewDoctorEn.dc.html) · [PL](source/NewDoctorPl.dc.html) · [RU](source/NewDoctor.dc.html) |
-| 7. Settings | [EN](en/07-settings.png) · [PL](pl/07-settings.png) · [RU](ru/07-settings.png) | [EN](source/SettingsEn.dc.html) · [PL](source/SettingsPl.dc.html) · [RU](source/Settings.dc.html) |
-| 8. Documents | [EN](en/08-documents.png) · [PL](pl/08-documents.png) · [RU](ru/08-documents.png) | [EN](source/DocsEn.dc.html) · [PL](source/DocsPl.dc.html) · [RU](source/Docs.dc.html) |
-| 9. What to add | [EN](en/09-add-menu.png) · [PL](pl/09-add-menu.png) · [RU](ru/09-add-menu.png) | [EN](source/PlusEn.dc.html) · [PL](source/PlusPl.dc.html) · [RU](source/Plus.dc.html) |
-| 10. Add a document | [EN](en/10-add-document.png) · [PL](pl/10-add-document.png) · [RU](ru/10-add-document.png) | [EN](source/AddEn.dc.html) · [PL](source/AddPl.dc.html) · [RU](source/Add.dc.html) |
-| 11. Check | [EN](en/11-check-values.png) · [PL](pl/11-check-values.png) · [RU](ru/11-check-values.png) | [EN](source/CheckEn.dc.html) · [PL](source/CheckPl.dc.html) · [RU](source/Check.dc.html) |
-| 12. Questions | [EN](en/12-questions.png) · [PL](pl/12-questions.png) · [RU](ru/12-questions.png) | [EN](source/DoctorAskEn.dc.html) · [PL](source/DoctorAskPl.dc.html) · [RU](source/DoctorAsk.dc.html) |
-| 13. Gather the set | [EN](en/13-gather-set.png) · [PL](pl/13-gather-set.png) · [RU](ru/13-gather-set.png) | [EN](source/VisitEn.dc.html) · [PL](source/VisitPl.dc.html) · [RU](source/Visit.dc.html) |
-| 14. My questions | [EN](en/14-questions-at-visit.png) · [PL](pl/14-questions-at-visit.png) · [RU](ru/14-questions-at-visit.png) | [EN](source/AskEn.dc.html) · [PL](source/AskPl.dc.html) · [RU](source/Ask.dc.html) |
-| 15. Show to doctor | [EN](en/15-show-to-doctor.png) · [PL](pl/15-show-to-doctor.png) · [RU](ru/15-show-to-doctor.png) | [EN](source/ShowEn.dc.html) · [PL](source/ShowPl.dc.html) · [RU](source/Show.dc.html) |
+| 1. Plan | [EN](en/01-schedule.png) · [PL](pl/01-schedule.png) · [RU](ru/01-schedule.png) | [EN](source/MainEn.dc.html) · [PL](source/MainPl.dc.html) |
+| 2. Doctors | [EN](en/02-doctors.png) · [PL](pl/02-doctors.png) · [RU](ru/02-doctors.png) | [EN](source/DoctorsEn.dc.html) · [PL](source/DoctorsPl.dc.html) |
+| 3. Doctor | [EN](en/03-doctor.png) · [PL](pl/03-doctor.png) · [RU](ru/03-doctor.png) | [EN](source/DoctorEn.dc.html) · [PL](source/DoctorPl.dc.html) |
+| 4. Change visit | [EN](en/04-doctor-date.png) · [PL](pl/04-doctor-date.png) · [RU](ru/04-doctor-date.png) | [EN](source/DoctorDateEn.dc.html) · [PL](source/DoctorDatePl.dc.html) |
+| 5. Clinic | [EN](en/05-clinic.png) · [PL](pl/05-clinic.png) · [RU](ru/05-clinic.png) | [EN](source/DoctorClinicEn.dc.html) · [PL](source/DoctorClinicPl.dc.html) |
+| 6. New doctor | [EN](en/06-new-doctor.png) · [PL](pl/06-new-doctor.png) · [RU](ru/06-new-doctor.png) | [EN](source/NewDoctorEn.dc.html) · [PL](source/NewDoctorPl.dc.html) |
+| 7. Settings | [EN](en/07-settings.png) · [PL](pl/07-settings.png) · [RU](ru/07-settings.png) | [EN](source/SettingsEn.dc.html) · [PL](source/SettingsPl.dc.html) |
+| 8. Documents | [EN](en/08-documents.png) · [PL](pl/08-documents.png) · [RU](ru/08-documents.png) | [EN](source/DocsEn.dc.html) · [PL](source/DocsPl.dc.html) |
+| 9. What to add | [EN](en/09-add-menu.png) · [PL](pl/09-add-menu.png) · [RU](ru/09-add-menu.png) | [EN](source/PlusEn.dc.html) · [PL](source/PlusPl.dc.html) |
+| 10. Add a document | [EN](en/10-add-document.png) · [PL](pl/10-add-document.png) · [RU](ru/10-add-document.png) | [EN](source/AddEn.dc.html) · [PL](source/AddPl.dc.html) |
+| 11. Check | [EN](en/11-check-values.png) · [PL](pl/11-check-values.png) · [RU](ru/11-check-values.png) | [EN](source/CheckEn.dc.html) · [PL](source/CheckPl.dc.html) |
+| 12. Questions | [EN](en/12-questions.png) · [PL](pl/12-questions.png) · [RU](ru/12-questions.png) | [EN](source/DoctorAskEn.dc.html) · [PL](source/DoctorAskPl.dc.html) |
+| 13. Gather the set | [EN](en/13-gather-set.png) · [PL](pl/13-gather-set.png) · [RU](ru/13-gather-set.png) | [EN](source/VisitEn.dc.html) · [PL](source/VisitPl.dc.html) |
+| 14. My questions | [EN](en/14-questions-at-visit.png) · [PL](pl/14-questions-at-visit.png) · [RU](ru/14-questions-at-visit.png) | [EN](source/AskEn.dc.html) · [PL](source/AskPl.dc.html) |
+| 15. Show to doctor | [EN](en/15-show-to-doctor.png) · [PL](pl/15-show-to-doctor.png) · [RU](ru/15-show-to-doctor.png) | [EN](source/ShowEn.dc.html) · [PL](source/ShowPl.dc.html) |
 
 `source/` holds the markup and styles of the screens, and `canvas.json` holds their layout on the canvas.
 The files do not open in a browser on their own: they need `support.js` from the Claude mockup editor,
@@ -75,4 +75,4 @@ from the `style` attributes.
 
 ## Drafts
 
-`drafts/` holds the three styles that were considered. "Soft" (`soft`) was chosen.
+`drafts/` holds pictures of the three styles that were considered. "Soft" (`soft`) was chosen.
