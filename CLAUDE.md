@@ -29,7 +29,7 @@ The code in `src` is split into layers. A layer imports only from the layers bel
 - Slices within `pages`, `features` and `entities` do not import each other.
 - A slice is used only through its `index.ts`: `@/features/switch-language`.
 - Use relative paths within a slice and `@/` between slices.
-- `eslint.config.js` enforces these rules. Do not disable them; move the code to the right layer.
+- `eslint/fsd-imports.js` enforces these rules. Do not disable them; move the code to the right layer.
 - Do not add a `widgets` layer until it is needed.
 
 ## Code style
