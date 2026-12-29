@@ -24,146 +24,6 @@
     }
   ],
   "boards": {
-    "Main.dc.html": {
-      "x": 0,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "1. Plan",
-      "is_interactive": true,
-      "radius": 32,
-      "page": "screens"
-    },
-    "Doctors.dc.html": {
-      "x": 470,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "2. Doctors",
-      "is_interactive": true,
-      "radius": 32,
-      "page": "screens"
-    },
-    "Doctor.dc.html": {
-      "x": 940,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "3. Doctor",
-      "is_interactive": true,
-      "radius": 32,
-      "page": "screens"
-    },
-    "DoctorDate.dc.html": {
-      "x": 1410,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "4. Change visit (new)",
-      "is_interactive": true,
-      "radius": 32,
-      "page": "screens"
-    },
-    "DoctorClinic.dc.html": {
-      "x": 1880,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "5. Clinic",
-      "is_interactive": true,
-      "radius": 32,
-      "page": "screens"
-    },
-    "NewDoctor.dc.html": {
-      "x": 2350,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "6. New doctor",
-      "is_interactive": true,
-      "radius": 32,
-      "page": "screens"
-    },
-    "Settings.dc.html": {
-      "x": 2820,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "7. Settings",
-      "is_interactive": true,
-      "radius": 32,
-      "page": "screens"
-    },
-    "MainPl.dc.html": {
-      "x": 0,
-      "y": 1240,
-      "w": 390,
-      "h": 844,
-      "title": "1. Plan",
-      "is_interactive": true,
-      "radius": 32,
-      "page": "screens"
-    },
-    "DoctorsPl.dc.html": {
-      "x": 470,
-      "y": 1240,
-      "w": 390,
-      "h": 844,
-      "title": "2. Doctors",
-      "is_interactive": true,
-      "radius": 32,
-      "page": "screens"
-    },
-    "DoctorPl.dc.html": {
-      "x": 940,
-      "y": 1240,
-      "w": 390,
-      "h": 844,
-      "title": "3. Doctor",
-      "is_interactive": true,
-      "radius": 32,
-      "page": "screens"
-    },
-    "DoctorDatePl.dc.html": {
-      "x": 1410,
-      "y": 1240,
-      "w": 390,
-      "h": 844,
-      "title": "4. Change visit (new)",
-      "is_interactive": true,
-      "radius": 32,
-      "page": "screens"
-    },
-    "DoctorClinicPl.dc.html": {
-      "x": 1880,
-      "y": 1240,
-      "w": 390,
-      "h": 844,
-      "title": "5. Clinic",
-      "is_interactive": true,
-      "radius": 32,
-      "page": "screens"
-    },
-    "NewDoctorPl.dc.html": {
-      "x": 2350,
-      "y": 1240,
-      "w": 390,
-      "h": 844,
-      "title": "6. New doctor",
-      "is_interactive": true,
-      "radius": 32,
-      "page": "screens"
-    },
-    "SettingsPl.dc.html": {
-      "x": 2820,
-      "y": 1240,
-      "w": 390,
-      "h": 844,
-      "title": "7. Settings",
-      "is_interactive": true,
-      "radius": 32,
-      "page": "screens"
-    },
     "MainEn.dc.html": {
       "x": 0,
       "y": 2480,
@@ -233,166 +93,6 @@
       "is_interactive": true,
       "radius": 32,
       "page": "screens"
-    },
-    "Docs.dc.html": {
-      "x": 0,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "8. Documents",
-      "is_interactive": true,
-      "radius": 32,
-      "page": "later"
-    },
-    "Plus.dc.html": {
-      "x": 470,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "9. What to add",
-      "is_interactive": true,
-      "radius": 32,
-      "page": "later"
-    },
-    "Add.dc.html": {
-      "x": 940,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "10. Add a document",
-      "is_interactive": true,
-      "radius": 32,
-      "page": "later"
-    },
-    "Check.dc.html": {
-      "x": 1410,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "11. Check",
-      "is_interactive": true,
-      "radius": 32,
-      "page": "later"
-    },
-    "DoctorAsk.dc.html": {
-      "x": 1880,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "12. Questions",
-      "is_interactive": true,
-      "radius": 32,
-      "page": "later"
-    },
-    "Visit.dc.html": {
-      "x": 2350,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "13. Gather the set",
-      "is_interactive": true,
-      "radius": 32,
-      "page": "later"
-    },
-    "Ask.dc.html": {
-      "x": 2820,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "14. My questions",
-      "is_interactive": true,
-      "radius": 32,
-      "page": "later"
-    },
-    "Show.dc.html": {
-      "x": 3290,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "15. Show to doctor",
-      "is_interactive": true,
-      "radius": 32,
-      "page": "later"
-    },
-    "DocsPl.dc.html": {
-      "x": 0,
-      "y": 1240,
-      "w": 390,
-      "h": 844,
-      "title": "8. Documents",
-      "is_interactive": true,
-      "radius": 32,
-      "page": "later"
-    },
-    "PlusPl.dc.html": {
-      "x": 470,
-      "y": 1240,
-      "w": 390,
-      "h": 844,
-      "title": "9. What to add",
-      "is_interactive": true,
-      "radius": 32,
-      "page": "later"
-    },
-    "AddPl.dc.html": {
-      "x": 940,
-      "y": 1240,
-      "w": 390,
-      "h": 844,
-      "title": "10. Add a document",
-      "is_interactive": true,
-      "radius": 32,
-      "page": "later"
-    },
-    "CheckPl.dc.html": {
-      "x": 1410,
-      "y": 1240,
-      "w": 390,
-      "h": 844,
-      "title": "11. Check",
-      "is_interactive": true,
-      "radius": 32,
-      "page": "later"
-    },
-    "DoctorAskPl.dc.html": {
-      "x": 1880,
-      "y": 1240,
-      "w": 390,
-      "h": 844,
-      "title": "12. Questions",
-      "is_interactive": true,
-      "radius": 32,
-      "page": "later"
-    },
-    "VisitPl.dc.html": {
-      "x": 2350,
-      "y": 1240,
-      "w": 390,
-      "h": 844,
-      "title": "13. Gather the set",
-      "is_interactive": true,
-      "radius": 32,
-      "page": "later"
-    },
-    "AskPl.dc.html": {
-      "x": 2820,
-      "y": 1240,
-      "w": 390,
-      "h": 844,
-      "title": "14. My questions",
-      "is_interactive": true,
-      "radius": 32,
-      "page": "later"
-    },
-    "ShowPl.dc.html": {
-      "x": 3290,
-      "y": 1240,
-      "w": 390,
-      "h": 844,
-      "title": "15. Show to doctor",
-      "is_interactive": true,
-      "radius": 32,
-      "page": "later"
     },
     "DocsEn.dc.html": {
       "x": 0,
@@ -484,20 +184,6 @@
     }
   },
   "order": [
-    "Main.dc.html",
-    "Doctors.dc.html",
-    "Doctor.dc.html",
-    "DoctorDate.dc.html",
-    "DoctorClinic.dc.html",
-    "NewDoctor.dc.html",
-    "Settings.dc.html",
-    "MainPl.dc.html",
-    "DoctorsPl.dc.html",
-    "DoctorPl.dc.html",
-    "DoctorDatePl.dc.html",
-    "DoctorClinicPl.dc.html",
-    "NewDoctorPl.dc.html",
-    "SettingsPl.dc.html",
     "MainEn.dc.html",
     "DoctorsEn.dc.html",
     "DoctorEn.dc.html",
@@ -505,22 +191,6 @@
     "DoctorClinicEn.dc.html",
     "NewDoctorEn.dc.html",
     "SettingsEn.dc.html",
-    "Docs.dc.html",
-    "Plus.dc.html",
-    "Add.dc.html",
-    "Check.dc.html",
-    "DoctorAsk.dc.html",
-    "Visit.dc.html",
-    "Ask.dc.html",
-    "Show.dc.html",
-    "DocsPl.dc.html",
-    "PlusPl.dc.html",
-    "AddPl.dc.html",
-    "CheckPl.dc.html",
-    "DoctorAskPl.dc.html",
-    "VisitPl.dc.html",
-    "AskPl.dc.html",
-    "ShowPl.dc.html",
     "DocsEn.dc.html",
     "PlusEn.dc.html",
     "AddEn.dc.html",
@@ -532,22 +202,6 @@
     "Kit.dc.html"
   ],
   "notes": {
-    "tscreensRu": {
-      "x": 0,
-      "y": -280,
-      "text": "Belarusian",
-      "kind": "title1",
-      "maxW": 1330,
-      "page": "screens"
-    },
-    "tscreensPl": {
-      "x": 0,
-      "y": 960,
-      "text": "Polski",
-      "kind": "title1",
-      "maxW": 1330,
-      "page": "screens"
-    },
     "tscreensEn": {
       "x": 0,
       "y": 2200,
@@ -555,22 +209,6 @@
       "kind": "title1",
       "maxW": 1330,
       "page": "screens"
-    },
-    "tlaterRu": {
-      "x": 0,
-      "y": -280,
-      "text": "Belarusian",
-      "kind": "title1",
-      "maxW": 1330,
-      "page": "later"
-    },
-    "tlaterPl": {
-      "x": 0,
-      "y": 960,
-      "text": "Polski",
-      "kind": "title1",
-      "maxW": 1330,
-      "page": "later"
     },
     "tlaterEn": {
       "x": 0,
