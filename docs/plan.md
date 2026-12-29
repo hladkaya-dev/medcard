@@ -8,12 +8,12 @@
 | Vite                     | Development server and production build |
 | TanStack Router          | Navigation between screens              |
 | shadcn/ui + Tailwind CSS | UI components in our own style          |
-| IndexedDB                | Database on the phone                   |
+| TanStack Query           | Loading and caching server data         |
 | Node.js + Fastify        | Our own server, in `server/`            |
 | PostgreSQL on Neon       | Free database on the server             |
 | GitHub Pages             | Free hosting                            |
 
-Screens work with IndexedDB, so the app opens offline. The server keeps a synced copy: see [server.md](server.md).
+The data lives on the server, not on the phone, so the app needs a connection to show it: see [server.md](server.md).
 
 ## Iterations
 
@@ -22,14 +22,13 @@ Screens work with IndexedDB, so the app opens offline. The server keeps a synced
    **Server.** Built alongside, in small steps: the server reaches the database, first routes, sign-in.
    Done when signing in works.
 2. **Doctors.** "Regular" and "One-off" tabs, doctor card, adding a doctor, calling, copying the address, directions.
-   Sync with the server.
    Done when an added doctor is still there after the app is closed and appears on a second device.
 3. **Schedule.** Visits by year, marking a visit as done, calculating the next date.
    Done when marking a visit puts the next one in the right year.
 4. **Booking.** "Time to book" a month ahead, the booked date, a copy of the data in a file.
    Done when the data is restored from the file.
-5. **Phone.** Offline mode and a Home Screen icon.
-   Done when the app opens in airplane mode.
+5. **Phone.** A Home Screen icon, and a clear message when there is no connection.
+   Done when the app opens in airplane mode and says that it needs a connection.
 
 Until iteration 4, enter trial data only: there is no backup yet, so it can be lost.
 

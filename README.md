@@ -22,6 +22,7 @@ npm run dev
 ```
 
 The app opens at http://localhost:5173/medcard/ and updates as you save files.
+Doctors come from the server, so run `npm run dev:server` in a second terminal.
 
 | Command              | What it does                                                                        |
 | -------------------- | ----------------------------------------------------------------------------------- |
