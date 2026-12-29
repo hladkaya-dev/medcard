@@ -59,7 +59,7 @@ The code in `src` is split into layers. A layer imports only from the layers bel
   change without touching the screens.
 - There is no database on the phone: the data lives on the server. Do not add IndexedDB.
 - The server lives in `server/`, see [docs/server.md](docs/server.md). The database connection string
-  is a secret: it belongs only in `server/.env`, which git ignores.
+  is a secret: it belongs only in `server/.env`, which git ignores, and in the settings of the service on Render.
 - The owner writes the server's routes to practise Node.js. Prepare the base, give tasks
   and hints in the chat, and review; do not write the solution unless asked.
 - The chosen language is kept in `localStorage`: it is a setting, not medical record data.

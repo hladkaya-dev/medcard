@@ -4,11 +4,11 @@ A Node.js server in `server/` and a free PostgreSQL database on [Neon](https://n
 The browser never talks to the database: only the server knows the connection string.
 
 ```
-GitHub Pages: the app  ->  server: Fastify on Node.js  ->  database: PostgreSQL on Neon
+GitHub Pages: the app  ->  Render: the server, Fastify on Node.js  ->  Neon: the PostgreSQL database
 ```
 
 GitHub Pages serves only ready files and cannot run Node.js, so the app stays there and the server
-will get its own free host later. Until then it runs locally.
+runs on [Render](https://render.com). For development it runs locally.
 
 | What                 | Why                                                      |
 | -------------------- | -------------------------------------------------------- |
@@ -43,6 +43,22 @@ Never edit a migration that has been applied: add a new file with the next numbe
 5. Open http://localhost:3000/api/health: it should show `{"database":"ok"}`. The doctors are visible
    in the Neon console, under Tables.
 
+## Hosting on Render
+
+`render.yaml` describes the service, and Render updates it after every merge that changes the server.
+Migrations run during that update. The address of the server is in `.env.production`.
+
+To create the service: in the Render dashboard press New, Blueprint, connect this repository, choose
+the branch `main` and enter `DATABASE_URL`. The connection string is stored only there and in the local
+`server/.env`.
+
+- The free server falls asleep after 15 minutes without requests and needs about a minute to wake up.
+  The app keeps trying for a minute and a half and says that the server is waking up.
+- There is no sign-in yet, so anyone with the address can read the doctors. The server only reads, and
+  the data must stay made up until sign-in works.
+- Do not set a health check on `/api/health`: frequent checks would keep the database awake and use up
+  its free hours.
+
 ## List of doctors
 
 `GET /api/doctors` returns an array sorted by name. Dates are `YYYY-MM-DD` strings.
@@ -73,13 +89,12 @@ The owner writes the routes to practise Node.js. Claude prepares the base and re
 3. Sign-in. From then on the server checks the owner of a record in every request.
 4. Doctors for real: an owner for every record, adding and changing. The last version to
    reach the server wins.
-5. A free host for the server.
 
-Until step 3 the server accepts connections only from the same computer, and holds made-up data only.
+Until step 3 the server only reads and holds made-up data only.
 
 ## Sign-in across two domains
 
-The app and the server will be on different domains, and Safari can block sign-in cookies in that case.
+The app and the server are on different domains, and Safari can block sign-in cookies in that case.
 So after sign-in the server will return a token, and the app will send it in the `Authorization` header
 ([Better Auth bearer plugin](https://better-auth.com/docs/plugins/bearer.md)).
 
@@ -91,9 +106,12 @@ A custom domain for both parts would allow `HttpOnly` cookies.
 
 ## Not decided yet
 
-Encrypting records on the phone before sending, and the server's host.
+Encrypting records on the phone before sending.
 
 ## Free plan limits
 
-1 GB per project and a 6-hour restore window, so the copy of the data in a file is still needed
+Render: 750 hours a month, enough for one server running all the time
+([terms](https://render.com/docs/free), checked on 2026-12-29).
+
+Neon: 1 GB per project and a 6-hour restore window, so the copy of the data in a file is still needed
 ([pricing](https://neon.com/pricing.md), checked on 2026-12-28).

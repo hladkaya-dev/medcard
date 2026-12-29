@@ -36,7 +36,7 @@ const client = new Client({ connectionString: DATABASE_URL, connectionTimeoutMil
 await client.connect()
 try {
   await applyMigrations(client)
-  await addMadeUpDoctors(client)
+  if (process.argv.includes('--made-up-doctors')) await addMadeUpDoctors(client)
 } finally {
   await client.end()
 }

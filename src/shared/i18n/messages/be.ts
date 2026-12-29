@@ -11,6 +11,7 @@ export const be: Messages = {
   'doctors.emptyRegular': 'Тут з’явяцца ўрачы для рэгулярных візітаў',
   'doctors.emptyOneOff': 'Тут з’явяцца ўрачы для аднаразовых візітаў',
   'doctors.loading': 'Загрузка…',
+  'doctors.loadingSlow': 'Сервер прачынаецца. Гэта можа заняць хвіліну',
   'doctors.error': 'Не атрымалася загрузіць спіс урачоў',
   'doctors.retry': 'Паўтарыць',
   'doctors.timeToBook': 'Час запісацца',

@@ -11,6 +11,7 @@ export const pl: Messages = {
   'doctors.emptyRegular': 'Tutaj pojawią się lekarze od regularnych wizyt',
   'doctors.emptyOneOff': 'Tutaj pojawią się lekarze od jednorazowych wizyt',
   'doctors.loading': 'Wczytywanie…',
+  'doctors.loadingSlow': 'Serwer się budzi. To może potrwać minutę',
   'doctors.error': 'Nie udało się wczytać listy lekarzy',
   'doctors.retry': 'Spróbuj ponownie',
   'doctors.timeToBook': 'Czas się umówić',
