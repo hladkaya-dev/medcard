@@ -5,6 +5,7 @@ import { Button } from '@/shared/ui/button'
 import { SectionHeader } from '@/shared/ui/section-header'
 import { Tabs, TabsList, TabsTrigger } from '@/shared/ui/tabs'
 import { DoctorsList } from './doctors-list'
+import { LoadingMessage } from './loading-message'
 
 export function DoctorsPage() {
   const { t } = useI18n()
@@ -54,7 +55,7 @@ export function DoctorsPage() {
               </Button>
             </>
           ) : (
-            <p role="status">{t('doctors.loading')}</p>
+            <LoadingMessage />
           )}
         </div>
       )}

@@ -11,6 +11,7 @@ export const en = {
   'doctors.emptyRegular': 'Doctors you visit regularly will appear here',
   'doctors.emptyOneOff': 'Doctors for one-off visits will appear here',
   'doctors.loading': 'Loading…',
+  'doctors.loadingSlow': 'The server is waking up. This can take a minute',
   'doctors.error': 'Could not load the doctors',
   'doctors.retry': 'Try again',
   'doctors.timeToBook': 'Time to book',

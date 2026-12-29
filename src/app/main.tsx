@@ -9,9 +9,9 @@ import { router } from './router'
 
 const queryClient = new QueryClient({
   defaultOptions: {
-    // One retry instead of three: otherwise the error appears only after several seconds.
+    // No retries here: getJson itself keeps trying while the server wakes up.
     // "always": the server may be on this computer, which works without the internet.
-    queries: { retry: 1, networkMode: 'always' },
+    queries: { retry: false, networkMode: 'always' },
   },
 })
 

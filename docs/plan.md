@@ -11,7 +11,8 @@
 | TanStack Query           | Loading and caching server data         |
 | Node.js + Fastify        | Our own server, in `server/`            |
 | PostgreSQL on Neon       | Free database on the server             |
-| GitHub Pages             | Free hosting                            |
+| Render                   | Free hosting for the server             |
+| GitHub Pages             | Free hosting for the app                |
 
 The data lives on the server, not on the phone, so the app needs a connection to show it: see [server.md](server.md).
 

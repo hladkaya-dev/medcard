@@ -1,0 +1,25 @@
+# Hosting of the server on Render, see docs/server.md. The app itself stays on GitHub Pages.
+services:
+  - type: web
+    # The address in .env.production is made from this name.
+    name: hladkaya-medcard
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci --workspace=server --omit=dev && npm run db:migrate --workspace=server
+    startCommand: npm start --workspace=server
+    # A change in the app alone does not restart the server.
+    buildFilter:
+      paths:
+        - server/**
+        - package-lock.json
+        - render.yaml
+    envVars:
+      - key: NODE_VERSION
+        value: 22.24.0
+      # Accept connections from outside. Render sets PORT itself.
+      - key: HOST
+        value: 0.0.0.0
+      # A secret: Render asks for it in the browser when the service is created.
+      - key: DATABASE_URL
+        sync: false
