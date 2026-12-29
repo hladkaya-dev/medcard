@@ -1,0 +1,22 @@
+{
+  "name": "@medcard/server",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "db:setup": "node --env-file=.env src/db/setup.ts",
+    "predev": "npm run db:setup",
+    "dev": "node --watch --env-file=.env src/main.ts",
+    "typecheck": "tsc",
+    "test": "node --test",
+    "check": "npm run typecheck && npm run test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/pg": "^8.23.1"
+  },
+  "dependencies": {
+    "fastify": "^5.12.10",
+    "pg": "^8.23.1"
+  }
+}

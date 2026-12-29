@@ -14,7 +14,8 @@ A home medical record, a web app for the phone. Plan and iterations: [docs/plan.
 - Name branches by type and a short description: `feature/doctors-list`, `fix/bottom-nav-inset`,
   `docs/mockups`, `chore/prettier` (settings and dependencies).
 - Work on the current iteration only. Suggest ideas in words; do not add them to the code without agreement.
-- Before a pull request, run `npm run format`, then `npm run check`: formatting, linter, types and build.
+- Before a pull request, run `npm run format`, then `npm run check`: formatting, linter,
+  types, build and server tests.
 - Write pull request descriptions by `.github/pull_request_template.md`, clear at a glance: short points,
   no dense paragraphs. Delete sections that have nothing to say. GitHub fills the template in only on the
   website, so when creating a pull request another way, follow it yourself.
@@ -54,8 +55,12 @@ The code in `src` is split into layers. A layer imports only from the layers bel
 ## Data
 
 - Screens never access the database directly. `entities` defines the storage interface (port), and its
-  IndexedDB implementation (adapter) uses the connection from `shared`. A server can then be added
-  later without touching the screens.
+  IndexedDB implementation (adapter) uses the connection from `shared`. The server can then be
+  connected without touching the screens.
+- The server lives in `server/`, see [docs/server.md](docs/server.md). The database connection string
+  is a secret: it belongs only in `server/.env`, which git ignores.
+- The owner writes the server's routes to practise Node.js. Prepare the base, give tasks
+  and hints in the chat, and review; do not write the solution unless asked.
 - The chosen language is kept in `localStorage`: it is a setting, not medical record data.
 
 ## Languages

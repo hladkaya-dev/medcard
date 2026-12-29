@@ -9,16 +9,21 @@
 | TanStack Router          | Navigation between screens              |
 | shadcn/ui + Tailwind CSS | UI components in our own style          |
 | IndexedDB                | Database on the phone                   |
+| Node.js + Fastify        | Our own server, in `server/`            |
+| PostgreSQL on Neon       | Free database on the server             |
 | GitHub Pages             | Free hosting                            |
 
-The first version has no server: the data stays on the phone.
+Screens work with IndexedDB, so the app opens offline. The server keeps a synced copy: see [server.md](server.md).
 
 ## Iterations
 
 1. **Base.** An empty app with three sections and a language switch (Belarusian, Polish, English).
    Done when it opens at the link on an iPhone and the language changes.
+   **Server.** Built alongside, in small steps: the server reaches the database, first routes, sign-in.
+   Done when signing in works.
 2. **Doctors.** "Regular" and "One-off" tabs, doctor card, adding a doctor, calling, copying the address, directions.
-   Done when an added doctor is still there after the app is closed.
+   Sync with the server.
+   Done when an added doctor is still there after the app is closed and appears on a second device.
 3. **Schedule.** Visits by year, marking a visit as done, calculating the next date.
    Done when marking a visit puts the next one in the right year.
 4. **Booking.** "Time to book" a month ahead, the booked date, a copy of the data in a file.
@@ -32,8 +37,7 @@ Until iteration 4, enter trial data only: there is no backup yet, so it can be l
 
 - Documents and "Show to the doctor"
 - Questions for the doctor and follow-ups after a visit
-- Server, notifications and document recognition. Probably Supabase in an EU region, with encryption
-  on the phone before sending; not decided yet.
+- Notifications and document recognition
 
 ## How an iteration works
 
