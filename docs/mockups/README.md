@@ -4,8 +4,10 @@ A snapshot of the mockups from 28 December 2026. All doctors, clinics, dates and
 
 The pictures are taken at 390 px wide, at double resolution. Click a screen to open it in full.
 
-Every screen exists in English, Polish and Russian. The repository is in English, so the Russian screens
-are here as pictures only.
+Every screen exists in English, Polish and Russian. The app itself is in Belarusian, Polish and English:
+Belarusian replaced Russian after the mockups were drawn, so they show no Belarusian text, and the language
+switches still list Russian. Take the languages from the app, not from here. The Russian screens are kept
+as pictures only.
 
 ## First version
 
