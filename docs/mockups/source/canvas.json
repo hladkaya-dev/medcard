@@ -1,0 +1,223 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-27T23:22:30Z"
+  },
+  "title": "Medcard screens",
+  "launch": {
+    "view": "canvas",
+    "page": "screens"
+  },
+  "pages": [
+    {
+      "id": "screens",
+      "name": "First version"
+    },
+    {
+      "id": "later",
+      "name": "Later"
+    },
+    {
+      "id": "kit",
+      "name": "Colors and components"
+    }
+  ],
+  "boards": {
+    "MainEn.dc.html": {
+      "x": 0,
+      "y": 2480,
+      "w": 390,
+      "h": 844,
+      "title": "1. Plan",
+      "is_interactive": true,
+      "radius": 32,
+      "page": "screens"
+    },
+    "DoctorsEn.dc.html": {
+      "x": 470,
+      "y": 2480,
+      "w": 390,
+      "h": 844,
+      "title": "2. Doctors",
+      "is_interactive": true,
+      "radius": 32,
+      "page": "screens"
+    },
+    "DoctorEn.dc.html": {
+      "x": 940,
+      "y": 2480,
+      "w": 390,
+      "h": 844,
+      "title": "3. Doctor",
+      "is_interactive": true,
+      "radius": 32,
+      "page": "screens"
+    },
+    "DoctorDateEn.dc.html": {
+      "x": 1410,
+      "y": 2480,
+      "w": 390,
+      "h": 844,
+      "title": "4. Change visit (new)",
+      "is_interactive": true,
+      "radius": 32,
+      "page": "screens"
+    },
+    "DoctorClinicEn.dc.html": {
+      "x": 1880,
+      "y": 2480,
+      "w": 390,
+      "h": 844,
+      "title": "5. Clinic",
+      "is_interactive": true,
+      "radius": 32,
+      "page": "screens"
+    },
+    "NewDoctorEn.dc.html": {
+      "x": 2350,
+      "y": 2480,
+      "w": 390,
+      "h": 844,
+      "title": "6. New doctor",
+      "is_interactive": true,
+      "radius": 32,
+      "page": "screens"
+    },
+    "SettingsEn.dc.html": {
+      "x": 2820,
+      "y": 2480,
+      "w": 390,
+      "h": 844,
+      "title": "7. Settings",
+      "is_interactive": true,
+      "radius": 32,
+      "page": "screens"
+    },
+    "DocsEn.dc.html": {
+      "x": 0,
+      "y": 2480,
+      "w": 390,
+      "h": 844,
+      "title": "8. Documents",
+      "is_interactive": true,
+      "radius": 32,
+      "page": "later"
+    },
+    "PlusEn.dc.html": {
+      "x": 470,
+      "y": 2480,
+      "w": 390,
+      "h": 844,
+      "title": "9. What to add",
+      "is_interactive": true,
+      "radius": 32,
+      "page": "later"
+    },
+    "AddEn.dc.html": {
+      "x": 940,
+      "y": 2480,
+      "w": 390,
+      "h": 844,
+      "title": "10. Add a document",
+      "is_interactive": true,
+      "radius": 32,
+      "page": "later"
+    },
+    "CheckEn.dc.html": {
+      "x": 1410,
+      "y": 2480,
+      "w": 390,
+      "h": 844,
+      "title": "11. Check",
+      "is_interactive": true,
+      "radius": 32,
+      "page": "later"
+    },
+    "DoctorAskEn.dc.html": {
+      "x": 1880,
+      "y": 2480,
+      "w": 390,
+      "h": 844,
+      "title": "12. Questions",
+      "is_interactive": true,
+      "radius": 32,
+      "page": "later"
+    },
+    "VisitEn.dc.html": {
+      "x": 2350,
+      "y": 2480,
+      "w": 390,
+      "h": 844,
+      "title": "13. Gather the set",
+      "is_interactive": true,
+      "radius": 32,
+      "page": "later"
+    },
+    "AskEn.dc.html": {
+      "x": 2820,
+      "y": 2480,
+      "w": 390,
+      "h": 844,
+      "title": "14. My questions",
+      "is_interactive": true,
+      "radius": 32,
+      "page": "later"
+    },
+    "ShowEn.dc.html": {
+      "x": 3290,
+      "y": 2480,
+      "w": 390,
+      "h": 844,
+      "title": "15. Show to doctor",
+      "is_interactive": true,
+      "radius": 32,
+      "page": "later"
+    },
+    "Kit.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 1820,
+      "title": "Colors, type, sizes and components",
+      "page": "kit"
+    }
+  },
+  "order": [
+    "MainEn.dc.html",
+    "DoctorsEn.dc.html",
+    "DoctorEn.dc.html",
+    "DoctorDateEn.dc.html",
+    "DoctorClinicEn.dc.html",
+    "NewDoctorEn.dc.html",
+    "SettingsEn.dc.html",
+    "DocsEn.dc.html",
+    "PlusEn.dc.html",
+    "AddEn.dc.html",
+    "CheckEn.dc.html",
+    "DoctorAskEn.dc.html",
+    "VisitEn.dc.html",
+    "AskEn.dc.html",
+    "ShowEn.dc.html",
+    "Kit.dc.html"
+  ],
+  "notes": {
+    "tscreensEn": {
+      "x": 0,
+      "y": 2200,
+      "text": "English",
+      "kind": "title1",
+      "maxW": 1330,
+      "page": "screens"
+    },
+    "tlaterEn": {
+      "x": 0,
+      "y": 2200,
+      "text": "English",
+      "kind": "title1",
+      "maxW": 1330,
+      "page": "later"
+    }
+  },
+  "designSystems": []
+}
