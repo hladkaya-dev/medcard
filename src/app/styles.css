@@ -19,7 +19,7 @@
   --accent-foreground: #34467f;
   --border: #e3e8f4;
   --input: #e3e8f4;
-  --ring: #8fa0d6;
+  --ring: #6f82c4;
 }
 
 @theme inline {
@@ -41,6 +41,11 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+}
+
+/* Bottom padding that keeps content above the iPhone home indicator. */
+@utility pb-safe {
+  padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
 }
 
 @layer base {

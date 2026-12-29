@@ -1,4 +1,8 @@
-import { Pool, type QueryResultRow } from 'pg'
+import { Pool, types, type QueryResultRow } from 'pg'
+
+// By default pg turns a date into a Date at local midnight, which can become the day before in JSON.
+// Keep it as the string PostgreSQL sends: '2026-03-10'.
+types.setTypeParser(types.builtins.DATE, (value) => value)
 
 /** The only thing routes know about the database. Tests pass in a fake with the same shape. */
 export type Database = {

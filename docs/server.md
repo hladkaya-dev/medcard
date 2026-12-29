@@ -26,7 +26,11 @@ Node.js runs the TypeScript files directly, so the server has no build step.
 - `src/modules/` has a folder per topic, with tests next to the code. A module such as `doctors` is
   split by responsibility: `doctors.routes.ts` speaks HTTP, `doctors.repository.ts` holds the SQL.
   `doctors.service.ts` appears between them once there are rules to keep, such as calculating a date.
-- `src/db/` will hold tables and migrations, starting with the first real table.
+- `src/db/migrations/` describes the tables. `src/db/seed.sql` holds made-up doctors.
+- `src/db/setup.ts` creates the tables and adds the made-up doctors if there are none yet. It runs
+  by itself before `npm run dev:server`, and a second run changes nothing.
+
+Never edit a migration that has been applied: add a new file with the next number.
 
 ## Setup
 
@@ -34,17 +38,19 @@ Node.js runs the TypeScript files directly, so the server has no build step.
 2. Press Connect and copy the connection string. It contains the password: do not commit it or paste
    it into a chat.
 3. Copy `server/.env.example` to `server/.env` and put the string into `DATABASE_URL`.
-4. Run `npm install`, then `npm run dev:server`, and open http://localhost:3000/api/health.
-   It should show `{"database":"ok"}`.
+4. Run `npm install`, then `npm run dev:server`. The terminal shows `Applied 001-doctors.sql` and
+   `Added made-up doctors`.
+5. Open http://localhost:3000/api/health: it should show `{"database":"ok"}`. The doctors are visible
+   in the Neon console, under Tables.
 
 ## Steps
 
 The owner writes the routes to practise Node.js. Claude prepares the base and the tasks, and reviews.
 
-1. Base: the server starts and reaches the database.
+1. Base: the server starts, creates the doctors table and fills it with made-up doctors.
 2. [Task 1](tasks/01-list-doctors.md): a route that lists doctors.
 3. Sign-in. From then on the server checks the owner of a record in every request.
-4. Doctors for real: the final table, adding and changing, sync with IndexedDB. The last version to
+4. Doctors for real: an owner for every record, adding and changing, sync with IndexedDB. The last version to
    reach the server wins.
 5. A free host for the server.
 

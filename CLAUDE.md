@@ -7,13 +7,18 @@ A home medical record, a web app for the phone. Plan and iterations: [docs/plan.
 - The repository is public. Never add real medical or personal data, keys or passwords.
   Use made-up examples only ("dr Jan Wzorowy").
 - Everything in the repository is in English: code, comments, docs, test names, commit messages,
-  branch names, pull request titles and descriptions. The only exception is the interface text in
-  `src/shared/i18n/messages/ru.ts` and `pl.ts`.
+  branch names, pull request titles and descriptions. The only exceptions are the interface text in
+  `src/shared/i18n/messages/be.ts` and `pl.ts`, and the languages' own names in `src/shared/config/languages.ts`.
 - Talk to the project owner in Russian. The owner is a front-end developer: do not explain common
   front-end terms, but do explain architecture choices and ways of working with Claude.
+- Name branches by type and a short description: `feature/doctors-list`, `fix/bottom-nav-inset`,
+  `docs/mockups`, `chore/prettier` (settings and dependencies).
 - Work on the current iteration only. Suggest ideas in words; do not add them to the code without agreement.
 - Before a pull request, run `npm run format`, then `npm run check`: formatting, linter,
   types, build and server tests.
+- Write pull request descriptions by `.github/pull_request_template.md`, clear at a glance: short points,
+  no dense paragraphs. Delete sections that have nothing to say. GitHub fills the template in only on the
+  website, so when creating a pull request another way, follow it yourself.
 
 ## Architecture: light FSD
 
@@ -30,7 +35,7 @@ The code in `src` is split into layers. A layer imports only from the layers bel
 - Slices within `pages`, `features` and `entities` do not import each other.
 - A slice is used only through its `index.ts`: `@/features/switch-language`.
 - Use relative paths within a slice and `@/` between slices.
-- `eslint.config.js` enforces these rules. Do not disable them; move the code to the right layer.
+- `eslint/fsd-imports.js` enforces these rules. Do not disable them; move the code to the right layer.
 - Do not add a `widgets` layer until it is needed.
 
 ## Code style
@@ -42,6 +47,8 @@ The code in `src` is split into layers. A layer imports only from the layers bel
   next to its code.
 - Components and types are in `PascalCase`, functions and variables in `camelCase`, hooks start with `use`.
 - Files and folders are in `kebab-case`: `language-switch.tsx`.
+- Types shared by several files of a module live in its `types.ts`. A type used in one file, such as component
+  props, stays in that file.
 - Use named exports and `type` rather than `interface`.
 - Comments explain why, not what.
 
@@ -58,9 +65,9 @@ The code in `src` is split into layers. A layer imports only from the layers bel
 
 ## Languages
 
-- The app is in Russian, Polish and English. All visible text, `aria-label` included, goes through
+- The app is in Belarusian, Polish and English. All visible text, `aria-label` included, goes through
   `t()` from `@/shared/i18n`.
-- Add a new key to `messages/en.ts` first, then to `pl.ts` and `ru.ts`: a missing translation
+- Add a new key to `messages/en.ts` first, then to `pl.ts` and `be.ts`: a missing translation
   fails the type check.
 - The user's own entries are not translated.
 

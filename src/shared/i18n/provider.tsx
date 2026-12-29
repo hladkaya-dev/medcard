@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
-import { I18nContext, type I18n } from './context'
+import { I18nContext } from './context'
 import { readChoice, resolveLanguage, saveChoice } from './language'
 import { MESSAGES } from './messages'
+import type { I18n } from './types'
 
 export function I18nProvider({ children }: { children: ReactNode }) {
   const [choice, setChoice] = useState(readChoice)

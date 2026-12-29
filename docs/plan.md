@@ -17,7 +17,7 @@ Screens work with IndexedDB, so the app opens offline. The server keeps a synced
 
 ## Iterations
 
-1. **Base.** An empty app with three sections and a language switch (Russian, Polish, English).
+1. **Base.** An empty app with three sections and a language switch (Belarusian, Polish, English).
    Done when it opens at the link on an iPhone and the language changes.
    **Server.** Built alongside, in small steps: the server reaches the database, first routes, sign-in.
    Done when signing in works.

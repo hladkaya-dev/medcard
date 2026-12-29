@@ -1,6 +1,4 @@
-export const languageName = 'English'
-
-// The English messages define the set of keys: a key missing from pl.ts or ru.ts
+// The English messages define the set of keys: a key missing from pl.ts or be.ts
 // fails the type check.
 export const en = {
   'nav.label': 'Sections',
@@ -15,5 +13,3 @@ export const en = {
   'settings.language': 'App language',
   'settings.sameAsPhone': 'Same as phone',
 }
-
-export type Messages = Record<keyof typeof en, string>

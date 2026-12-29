@@ -4,6 +4,8 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
+    "db:setup": "node --env-file=.env src/db/setup.ts",
+    "predev": "npm run db:setup",
     "dev": "node --watch --env-file=.env src/main.ts",
     "typecheck": "tsc",
     "test": "node --test",

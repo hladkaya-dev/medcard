@@ -1,6 +1,7 @@
 import { Check } from 'lucide-react'
 import { RadioGroup } from 'radix-ui'
-import { LANGUAGE_NAMES, LANGUAGES, useI18n, type LanguageChoice } from '@/shared/i18n'
+import { LANGUAGE_NAMES, LANGUAGES } from '@/shared/config/languages'
+import { useI18n, type LanguageChoice } from '@/shared/i18n'
 
 export function LanguageSwitch() {
   const { choice, setChoice, t } = useI18n()

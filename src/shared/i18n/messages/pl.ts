@@ -1,6 +1,4 @@
-import type { Messages } from './en'
-
-export const languageName = 'Polski'
+import type { Messages } from '../types'
 
 export const pl: Messages = {
   'nav.label': 'Sekcje',

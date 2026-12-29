@@ -1,8 +1,5 @@
-export const LANGUAGES = ['ru', 'pl', 'en'] as const
-export type Language = (typeof LANGUAGES)[number]
-
-/** The choice in settings: a specific language, or "auto" to follow the phone. */
-export type LanguageChoice = Language | 'auto'
+import { LANGUAGES } from '@/shared/config/languages'
+import type { Language, LanguageChoice } from './types'
 
 const STORAGE_KEY = 'medcard.language'
 
