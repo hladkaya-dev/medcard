@@ -1,0 +1,64 @@
+@import 'tailwindcss';
+
+/* The "Soft" style from the mockups. Color names match shadcn/ui, so its components
+   pick up the theme without changes. */
+:root {
+  --background: #f7f9fd;
+  --foreground: #2b3350;
+  --card: #ffffff;
+  --card-foreground: #2b3350;
+  --popover: #ffffff;
+  --popover-foreground: #2b3350;
+  --primary: #4a5fa8;
+  --primary-foreground: #ffffff;
+  --secondary: #e6ecfa;
+  --secondary-foreground: #34467f;
+  --muted: #e6ecfa;
+  --muted-foreground: #5d6684;
+  --accent: #e6ecfa;
+  --accent-foreground: #34467f;
+  --border: #e3e8f4;
+  --input: #e3e8f4;
+  --ring: #6f82c4;
+}
+
+@theme inline {
+  --font-sans: 'Nunito Variable', 'Trebuchet MS', Arial, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+/* Bottom padding that keeps content above the iPhone home indicator. */
+@utility pb-safe {
+  padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
