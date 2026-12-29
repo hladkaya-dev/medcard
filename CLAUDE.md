@@ -24,13 +24,13 @@ A home medical record, a web app for the phone. Plan and iterations: [docs/plan.
 
 The code in `src` is split into layers. A layer imports only from the layers below it:
 
-| Layer      | Contents                                                                             |
-| ---------- | ------------------------------------------------------------------------------------ |
-| `app`      | Entry point, routes, shared frame, styles                                            |
-| `pages`    | Whole screens                                                                        |
-| `features` | User actions, such as switching the language                                         |
-| `entities` | Domain concepts: doctor, visit. Appears together with doctors                        |
-| `shared`   | Code that knows nothing about the domain: buttons, translations, database connection |
+| Layer      | Contents                                                                         |
+| ---------- | -------------------------------------------------------------------------------- |
+| `app`      | Entry point, routes, shared frame, styles                                        |
+| `pages`    | Whole screens                                                                    |
+| `features` | User actions, such as switching the language                                     |
+| `entities` | Domain concepts: doctor, visit. The data and its rules                           |
+| `shared`   | Code that knows nothing about the domain: buttons, translations, server requests |
 
 - Slices within `pages`, `features` and `entities` do not import each other.
 - A slice is used only through its `index.ts`: `@/features/switch-language`.
@@ -55,8 +55,9 @@ The code in `src` is split into layers. A layer imports only from the layers bel
 ## Data
 
 - Screens never access the database directly. `entities` defines the storage interface (port), and its
-  IndexedDB implementation (adapter) uses the connection from `shared`. The server can then be
-  connected without touching the screens.
+  implementation (adapter) calls the server through `src/shared/api`. The source of the data can then
+  change without touching the screens.
+- There is no database on the phone: the data lives on the server. Do not add IndexedDB.
 - The server lives in `server/`, see [docs/server.md](docs/server.md). The database connection string
   is a secret: it belongs only in `server/.env`, which git ignores.
 - The owner writes the server's routes to practise Node.js. Prepare the base, give tasks

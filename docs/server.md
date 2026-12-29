@@ -4,7 +4,7 @@ A Node.js server in `server/` and a free PostgreSQL database on [Neon](https://n
 The browser never talks to the database: only the server knows the connection string.
 
 ```
-GitHub Pages: the app + IndexedDB  ->  server: Fastify on Node.js  ->  database: PostgreSQL on Neon
+GitHub Pages: the app  ->  server: Fastify on Node.js  ->  database: PostgreSQL on Neon
 ```
 
 GitHub Pages serves only ready files and cannot run Node.js, so the app stays there and the server
@@ -62,7 +62,7 @@ Never edit a migration that has been applied: add a new file with the next numbe
 ```
 
 `visitEveryMonths` is `null` for a one-off doctor; `phone`, `lastVisit` and `bookedVisit` can be `null`.
-The next visit is not in the response: the app calculates it, so that it also works offline.
+The next visit is not in the response: the app calculates it.
 
 ## Steps
 
@@ -71,7 +71,7 @@ The owner writes the routes to practise Node.js. Claude prepares the base and re
 1. Base: the server starts, creates the doctors table and fills it with made-up doctors.
 2. `GET /api/doctors`: a route that lists doctors.
 3. Sign-in. From then on the server checks the owner of a record in every request.
-4. Doctors for real: an owner for every record, adding and changing, sync with IndexedDB. The last version to
+4. Doctors for real: an owner for every record, adding and changing. The last version to
    reach the server wins.
 5. A free host for the server.
 
