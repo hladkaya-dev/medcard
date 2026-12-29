@@ -15,6 +15,9 @@ A home medical record, a web app for the phone. Plan and iterations: [docs/plan.
   `docs/mockups`, `chore/prettier` (settings and dependencies).
 - Work on the current iteration only. Suggest ideas in words; do not add them to the code without agreement.
 - Before a pull request, run `npm run format`, then `npm run check`: formatting, linter, types and build.
+- Write pull request descriptions by `.github/pull_request_template.md`, clear at a glance: short points,
+  no dense paragraphs. Delete sections that have nothing to say. GitHub fills the template in only on the
+  website, so when creating a pull request another way, follow it yourself.
 
 ## Architecture: light FSD
 
