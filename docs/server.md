@@ -43,12 +43,33 @@ Never edit a migration that has been applied: add a new file with the next numbe
 5. Open http://localhost:3000/api/health: it should show `{"database":"ok"}`. The doctors are visible
    in the Neon console, under Tables.
 
+## List of doctors
+
+`GET /api/doctors` returns an array sorted by name. Dates are `YYYY-MM-DD` strings.
+
+```json
+[
+  {
+    "id": "0b6f2f0e-8f5e-4c43-9d0e-2f3f0c1f7a11",
+    "name": "dr Ewa Przykładowa",
+    "specialty": "Gynaecologist",
+    "phone": "+48 000 000 002",
+    "visitEveryMonths": 12,
+    "lastVisit": "2026-02-11",
+    "bookedVisit": "2027-02-11"
+  }
+]
+```
+
+`visitEveryMonths` is `null` for a one-off doctor; `phone`, `lastVisit` and `bookedVisit` can be `null`.
+The next visit is not in the response: the app calculates it, so that it also works offline.
+
 ## Steps
 
-The owner writes the routes to practise Node.js. Claude prepares the base and the tasks, and reviews.
+The owner writes the routes to practise Node.js. Claude prepares the base and reviews.
 
 1. Base: the server starts, creates the doctors table and fills it with made-up doctors.
-2. [Task 1](tasks/01-list-doctors.md): a route that lists doctors.
+2. `GET /api/doctors`: a route that lists doctors.
 3. Sign-in. From then on the server checks the owner of a record in every request.
 4. Doctors for real: an owner for every record, adding and changing, sync with IndexedDB. The last version to
    reach the server wins.
